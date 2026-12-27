@@ -130,6 +130,7 @@ class MediaSessionCallback(private val player: Player, searchAvailable: Boolean)
     remoteButtonLayout: RemoteButtonLayout?,
     forwardJumpIntervalSeconds: Double,
     backwardJumpIntervalSeconds: Double,
+    singleTrackQueue: Boolean,
   ) {
     this.mediaLibrarySession = mediaSession as? MediaLibraryService.MediaLibrarySession
     commandManager.updateMediaSession(
@@ -138,6 +139,7 @@ class MediaSessionCallback(private val player: Player, searchAvailable: Boolean)
       remoteButtonLayout,
       forwardJumpIntervalSeconds,
       backwardJumpIntervalSeconds,
+      singleTrackQueue,
     )
   }
 

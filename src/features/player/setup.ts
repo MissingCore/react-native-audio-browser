@@ -835,6 +835,7 @@ export async function setupPlayer(
   // which is which.
   const {
     appKilledPlaybackBehavior,
+    singleTrackQueue,
     skipSilence,
     remoteButtonLayout,
     ...androidSetup
@@ -863,6 +864,7 @@ export async function setupPlayer(
       'android',
       definedFields({
         appKilledPlaybackBehavior,
+        singleTrackQueue,
         skipSilence,
         remoteButtonLayout
       })

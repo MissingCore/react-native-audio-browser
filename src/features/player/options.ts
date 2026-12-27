@@ -337,6 +337,14 @@ export interface AndroidOptions {
   appKilledPlaybackBehavior: AppKilledPlaybackBehavior
 
   /**
+   * If our queue will always consist of a single track, in which we adjust
+   * the UI so that the "Skip Next" button is always displayed.
+   *
+   * @default false
+   */
+  singleTrackQueue: boolean
+
+  /**
    * Whether to automatically skip silent audio segments during playback.
    * When enabled, the player will detect and skip over periods of silence.
    *
@@ -369,6 +377,14 @@ export interface AndroidUpdateOptions {
   appKilledPlaybackBehavior?: AppKilledPlaybackBehavior
 
   /**
+   * If our queue will always consist of a single track, in which we adjust
+   * the UI so that the "Skip Next" button is always displayed.
+   *
+   * @default false
+   */
+  singleTrackQueue?: boolean
+
+  /**
    * Whether to automatically skip silent audio segments during playback.
    * When enabled, the player will detect and skip over periods of silence.
    *
@@ -393,6 +409,7 @@ export interface AndroidUpdateOptions {
  */
 export interface NitroAndroidUpdateOptions {
   appKilledPlaybackBehavior?: AppKilledPlaybackBehavior
+  singleTrackQueue?: boolean
   skipSilence?: boolean
   remoteButtonLayout?: RemoteButtonLayout | null
 }
