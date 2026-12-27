@@ -138,7 +138,8 @@ class MediaSessionCommandManager(private val automotive: Boolean, searchAvailabl
   init {
     val defaultCapabilities = currentCapabilities
 
-    playerCommands = buildPlayerCommands(defaultCapabilities, live = false, singleTrackQueue = false)
+    playerCommands =
+      buildPlayerCommands(defaultCapabilities, live = false, singleTrackQueue = false)
     sessionCommands = buildSessionCommands(defaultCapabilities, currentSearchAvailable)
     buttonPreferences =
       buildButtonPreferences(
@@ -158,7 +159,7 @@ class MediaSessionCommandManager(private val automotive: Boolean, searchAvailabl
     remoteButtonLayout: RemoteButtonLayout?,
     forwardJumpIntervalSeconds: Double = PlayerUpdateOptions.DEFAULT_JUMP_INTERVAL_SECONDS,
     backwardJumpIntervalSeconds: Double = PlayerUpdateOptions.DEFAULT_JUMP_INTERVAL_SECONDS,
-    singleTrackQueue: Boolean = false
+    singleTrackQueue: Boolean = false,
   ) {
     currentCapabilities = capabilities
     currentRemoteButtonLayout = remoteButtonLayout
