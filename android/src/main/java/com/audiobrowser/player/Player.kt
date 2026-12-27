@@ -134,7 +134,8 @@ internal constructor(
   val appKilledPlaybackBehavior: AppKilledPlaybackBehavior
     get() = options.appKilledPlaybackBehavior
 
-  var singleTrackQueue: Boolean = false
+  val singleTrackQueue: Boolean
+    get() = options.singleTrackQueue
 
   private var options = PlayerUpdateOptions()
   private val mainHandler = Handler(Looper.getMainLooper())
@@ -1773,7 +1774,7 @@ internal constructor(
         options.remoteButtonLayout,
         options.forwardJumpIntervalSeconds,
         options.backwardJumpIntervalSeconds,
-        singleTrackQueueChanged,
+        options.singleTrackQueue,
       )
     }
 
