@@ -167,7 +167,7 @@ class MediaSessionCommandManager(private val automotive: Boolean, searchAvailabl
 
     currentSingleTrackQueue = singleTrackQueue
 
-    playerCommands = buildPlayerCommands(capabilities, currentLive)
+    playerCommands = buildPlayerCommands(capabilities, currentLive, singleTrackQueue)
     sessionCommands = buildSessionCommands(capabilities, currentSearchAvailable)
     buttonPreferences =
       buildButtonPreferences(deriveButtonSlots(capabilities, remoteButtonLayout), currentFavorited)
@@ -185,7 +185,7 @@ class MediaSessionCommandManager(private val automotive: Boolean, searchAvailabl
   fun updateSearchAvailable(mediaSession: MediaSession, available: Boolean) {
     if (currentSearchAvailable == available) return
     currentSearchAvailable = available
-    sessionCommands = buildSessionCommands(currentCapabilities, available, currentSingleTrackQueue)
+    sessionCommands = buildSessionCommands(currentCapabilities, available)
     publishAvailableCommands(mediaSession)
   }
 
@@ -242,7 +242,7 @@ class MediaSessionCommandManager(private val automotive: Boolean, searchAvailabl
 
     buttonPreferences =
       buildButtonPreferences(
-        deriveButtonSlots(currentCapabilities, currentRemoteButtonLayout, currentSingleTrackQueue),
+        deriveButtonSlots(currentCapabilities, currentRemoteButtonLayout,
         favorited,
       )
 
