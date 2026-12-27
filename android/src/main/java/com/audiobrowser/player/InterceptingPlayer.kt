@@ -176,19 +176,19 @@ internal class InterceptingPlayer(
     command == MediaPlayer.COMMAND_SEEK_TO_NEXT ||
       command == MediaPlayer.COMMAND_SEEK_TO_NEXT_MEDIA_ITEM
 
-  override fun isCommandAvailable(command: Int): Boolean =
-    (optionsProvider().singleTrackQueue && isNextCommand(command)) ||
-      super.isCommandAvailable(command)
+//   override fun isCommandAvailable(command: Int): Boolean =
+//     (optionsProvider().singleTrackQueue && isNextCommand(command)) ||
+//       super.isCommandAvailable(command)
 
-//   override fun getAvailableCommands(): MediaPlayer.Commands {
-//     val commands = super.getAvailableCommands()
-//     if (!optionsProvider().singleTrackQueue) return commands
-//     return commands
-//       .buildUpon()
-//       .add(MediaPlayer.COMMAND_SEEK_TO_NEXT)
-//       .add(MediaPlayer.COMMAND_SEEK_TO_NEXT_MEDIA_ITEM)
-//       .build()
-//   }
+  override fun getAvailableCommands(): MediaPlayer.Commands {
+    val commands = super.getAvailableCommands()
+    if (!optionsProvider().singleTrackQueue) return commands
+    return commands
+      .buildUpon()
+      .add(MediaPlayer.COMMAND_SEEK_TO_NEXT)
+      .add(MediaPlayer.COMMAND_SEEK_TO_NEXT_MEDIA_ITEM)
+      .build()
+  }
 
   override fun getPlayWhenReady(): Boolean =
     SessionView.playWhenReady(
