@@ -1729,8 +1729,7 @@ internal constructor(
       !previousOptions.remoteButtonLayout.sameAs(options.remoteButtonLayout)
     val appKilledPlaybackBehaviorChanged =
       previousOptions.appKilledPlaybackBehavior != options.appKilledPlaybackBehavior
-    val singleTrackQueueChanged =
-      previousOptions.singleTrackQueue != options.singleTrackQueue
+    val singleTrackQueueChanged = previousOptions.singleTrackQueue != options.singleTrackQueue
 
     val hasChanged =
       skipSilenceChanged ||

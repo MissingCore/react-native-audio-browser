@@ -166,10 +166,10 @@ class Service : MediaLibraryService(), MediaSessionService.Listener {
           // keeps the service alive after stopSelf().
           if (!moduleBound) tearDown()
           stopSelf()
-          //? Currently necessary with MissingCore Music as otherwise on next app launch, the bootsplash
-          //? will flash between light/dark and last playback position won't be restored due to stale
-          //? state still being present in the Zustand store (a flag that indicates if we've already
-          //? restore the last playback position).
+          // Currently necessary with MissingCore Music as otherwise on next app launch, the
+          // bootsplash will flash between light/dark and last playback position won't be
+          // restored due to stale state still being present in the Zustand store (a flag that
+          // indicates if we've already restore the last playback position).
           exitProcess(0)
         }
       }
