@@ -61,6 +61,8 @@ interface Callbacks {
 
   fun handleRemotePrevious(): Boolean
 
+  fun handleBeforeServiceKilled(permanent: Boolean): Boolean
+
   fun handleRemoteJumpForward(event: RemoteJumpForwardEvent): Boolean
 
   fun handleRemoteJumpBackward(event: RemoteJumpBackwardEvent): Boolean

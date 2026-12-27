@@ -331,6 +331,7 @@ class AudioBrowser : HybridAudioBrowserSpec(), ServiceConnection {
   override var onOutputChanged: (Output) -> Unit = {}
 
   // MARK: Remote handlers
+  override var handleBeforeServiceKilled: ((permanent: Boolean) -> Unit)? = null
   override var handleRemoteJumpBackward: ((RemoteJumpBackwardEvent) -> Unit)? = null
   override var handleRemoteJumpForward: ((RemoteJumpForwardEvent) -> Unit)? = null
   override var handleRemoteNext: (() -> Unit)? = null
@@ -1546,6 +1547,16 @@ class AudioBrowser : HybridAudioBrowserSpec(), ServiceConnection {
           } ?: false
 
         postPlayerChange { this@AudioBrowser.onRemotePrevious() }
+
+        return handled
+      }
+
+      override fun handleBeforeServiceKilled(permanent: Boolean): Boolean {
+        val handled =
+          this@AudioBrowser.handleBeforeServiceKilled?.let {
+            it.invoke(permanent)
+            true
+          } ?: false
 
         return handled
       }
