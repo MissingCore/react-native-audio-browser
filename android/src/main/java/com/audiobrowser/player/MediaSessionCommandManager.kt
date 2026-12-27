@@ -242,7 +242,7 @@ class MediaSessionCommandManager(private val automotive: Boolean, searchAvailabl
 
     buttonPreferences =
       buildButtonPreferences(
-        deriveButtonSlots(currentCapabilities, currentRemoteButtonLayout,
+        deriveButtonSlots(currentCapabilities, currentRemoteButtonLayout),
         favorited,
       )
 
