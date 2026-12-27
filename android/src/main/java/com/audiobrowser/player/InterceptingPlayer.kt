@@ -172,14 +172,6 @@ internal class InterceptingPlayer(
 
   override fun getPlaybackState(): Int = view()
 
-  private fun isNextCommand(command: Int): Boolean =
-    command == MediaPlayer.COMMAND_SEEK_TO_NEXT ||
-      command == MediaPlayer.COMMAND_SEEK_TO_NEXT_MEDIA_ITEM
-
-//   override fun isCommandAvailable(command: Int): Boolean =
-//     (optionsProvider().singleTrackQueue && isNextCommand(command)) ||
-//       super.isCommandAvailable(command)
-
   override fun getAvailableCommands(): MediaPlayer.Commands {
     val commands = super.getAvailableCommands()
     if (!optionsProvider().singleTrackQueue) return commands
