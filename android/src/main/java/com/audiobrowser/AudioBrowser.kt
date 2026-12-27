@@ -398,7 +398,7 @@ class AudioBrowser : HybridAudioBrowserSpec(), ServiceConnection {
       nowPlayingArtwork = _configuration.nowPlayingArtwork,
       routes = _configuration.routes,
       singleTrack = _configuration.singleTrack ?: false,
-      androidControllerOfflineError = _configuration.androidControllerOfflineError ?: true,
+      androidControllerOfflineError = _configuration.androidControllerOfflineError ?: false,
       viewMoreTitle = _configuration.viewMoreTitle,
       viewMoreArtwork = _configuration.viewMoreArtwork,
       findTrack = _configuration.findTrack?.let(::awaitingFindTrack),

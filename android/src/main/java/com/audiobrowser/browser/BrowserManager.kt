@@ -1413,7 +1413,7 @@ data class BrowserConfig(
   // Includes the special __tabs__, __search__ and __default__ routes.
   val routes: Array<NativeRouteEntry>? = null,
   val singleTrack: Boolean = false,
-  val androidControllerOfflineError: Boolean = true,
+  val androidControllerOfflineError: Boolean = false,
   val viewMoreTitle: (() -> Promise<String>)? = null,
   val viewMoreArtwork: String? = null,
   val findTrack: (suspend (id: String) -> Track?)? = null,
