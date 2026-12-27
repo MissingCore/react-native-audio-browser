@@ -36,6 +36,7 @@ data class PlayerUpdateOptions(
   var remoteButtonLayout: RemoteButtonLayout? = null,
   var appKilledPlaybackBehavior: AppKilledPlaybackBehavior =
     AppKilledPlaybackBehavior.STOP_PLAYBACK_AND_REMOVE_NOTIFICATION,
+  var singleTrackQueue: Boolean = false,
   var skipSilence: Boolean = false,
 ) {
   companion object {
@@ -60,6 +61,8 @@ data class PlayerUpdateOptions(
     options.android?.let { androidOptions ->
       androidOptions.appKilledPlaybackBehavior?.let { appKilledPlaybackBehavior = it }
 
+      androidOptions.singleTrackQueue?.let { singleTrackQueue = it }
+
       androidOptions.skipSilence?.let { skipSilence = it }
 
       androidOptions.remoteButtonLayout?.let { variant ->
@@ -78,6 +81,7 @@ data class PlayerUpdateOptions(
       android =
         AndroidOptions(
           appKilledPlaybackBehavior = appKilledPlaybackBehavior,
+          singleTrackQueue = singleTrackQueue,
           skipSilence = skipSilence,
           remoteButtonLayout =
             remoteButtonLayout?.let { Variant_NullType_RemoteButtonLayout.create(it) },

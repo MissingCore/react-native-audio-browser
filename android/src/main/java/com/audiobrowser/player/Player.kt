@@ -134,6 +134,8 @@ internal constructor(
   val appKilledPlaybackBehavior: AppKilledPlaybackBehavior
     get() = options.appKilledPlaybackBehavior
 
+  var singleTrackQueue: Boolean = false
+
   private var options = PlayerUpdateOptions()
   private val mainHandler = Handler(Looper.getMainLooper())
 
@@ -1726,6 +1728,8 @@ internal constructor(
       !previousOptions.remoteButtonLayout.sameAs(options.remoteButtonLayout)
     val appKilledPlaybackBehaviorChanged =
       previousOptions.appKilledPlaybackBehavior != options.appKilledPlaybackBehavior
+    val singleTrackQueueChanged =
+      previousOptions.singleTrackQueue != options.singleTrackQueue
 
     val hasChanged =
       skipSilenceChanged ||
@@ -1734,7 +1738,8 @@ internal constructor(
         backwardJumpIntervalChanged ||
         capabilitiesChanged ||
         remoteButtonLayoutChanged ||
-        appKilledPlaybackBehaviorChanged
+        appKilledPlaybackBehaviorChanged ||
+        singleTrackQueueChanged
 
     if (skipSilenceChanged) {
       skipSilence = options.skipSilence
