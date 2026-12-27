@@ -1764,7 +1764,8 @@ internal constructor(
       capabilitiesChanged ||
         remoteButtonLayoutChanged ||
         forwardJumpIntervalChanged ||
-        backwardJumpIntervalChanged
+        backwardJumpIntervalChanged ||
+        singleTrackQueueChanged
     ) {
       mediaSessionCallback.updateMediaSession(
         mediaSession,
@@ -1772,6 +1773,7 @@ internal constructor(
         options.remoteButtonLayout,
         options.forwardJumpIntervalSeconds,
         options.backwardJumpIntervalSeconds,
+        singleTrackQueueChanged,
       )
     }
 

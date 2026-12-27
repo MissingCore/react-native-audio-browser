@@ -109,6 +109,8 @@ class MediaSessionCommandManager(private val automotive: Boolean, searchAvailabl
   private var currentBackwardJumpIntervalSeconds: Double =
     PlayerUpdateOptions.DEFAULT_JUMP_INTERVAL_SECONDS
 
+  private var currentSingleTrackQueue: Boolean = false
+
   /**
    * FAVORITE is a session command, so it is absent here. Skip maps to two commands: Media3
    * advertises the platform skip action for either, and its notification uses the media-item one,
@@ -136,7 +138,7 @@ class MediaSessionCommandManager(private val automotive: Boolean, searchAvailabl
   init {
     val defaultCapabilities = currentCapabilities
 
-    playerCommands = buildPlayerCommands(defaultCapabilities, live = false)
+    playerCommands = buildPlayerCommands(defaultCapabilities, live = false, singleTrackQueue = false)
     sessionCommands = buildSessionCommands(defaultCapabilities, currentSearchAvailable)
     buttonPreferences =
       buildButtonPreferences(
@@ -156,11 +158,14 @@ class MediaSessionCommandManager(private val automotive: Boolean, searchAvailabl
     remoteButtonLayout: RemoteButtonLayout?,
     forwardJumpIntervalSeconds: Double = PlayerUpdateOptions.DEFAULT_JUMP_INTERVAL_SECONDS,
     backwardJumpIntervalSeconds: Double = PlayerUpdateOptions.DEFAULT_JUMP_INTERVAL_SECONDS,
+    singleTrackQueue: Boolean = false
   ) {
     currentCapabilities = capabilities
     currentRemoteButtonLayout = remoteButtonLayout
     currentForwardJumpIntervalSeconds = forwardJumpIntervalSeconds
     currentBackwardJumpIntervalSeconds = backwardJumpIntervalSeconds
+
+    currentSingleTrackQueue = singleTrackQueue
 
     playerCommands = buildPlayerCommands(capabilities, currentLive)
     sessionCommands = buildSessionCommands(capabilities, currentSearchAvailable)
@@ -180,7 +185,7 @@ class MediaSessionCommandManager(private val automotive: Boolean, searchAvailabl
   fun updateSearchAvailable(mediaSession: MediaSession, available: Boolean) {
     if (currentSearchAvailable == available) return
     currentSearchAvailable = available
-    sessionCommands = buildSessionCommands(currentCapabilities, available)
+    sessionCommands = buildSessionCommands(currentCapabilities, available, singleTrackQueue)
     publishAvailableCommands(mediaSession)
   }
 
@@ -192,7 +197,7 @@ class MediaSessionCommandManager(private val automotive: Boolean, searchAvailabl
   fun updateLiveState(mediaSession: MediaSession, live: Boolean) {
     if (currentLive == live) return
     currentLive = live
-    playerCommands = buildPlayerCommands(currentCapabilities, live)
+    playerCommands = buildPlayerCommands(currentCapabilities, live, singleTrackQueue)
     publishAvailableCommands(mediaSession)
   }
 
@@ -237,7 +242,7 @@ class MediaSessionCommandManager(private val automotive: Boolean, searchAvailabl
 
     buttonPreferences =
       buildButtonPreferences(
-        deriveButtonSlots(currentCapabilities, currentRemoteButtonLayout),
+        deriveButtonSlots(currentCapabilities, currentRemoteButtonLayout, singleTrackQueue),
         favorited,
       )
 
@@ -276,6 +281,7 @@ class MediaSessionCommandManager(private val automotive: Boolean, searchAvailabl
   private fun buildPlayerCommands(
     capabilities: PlayerCapabilities,
     live: Boolean,
+    singleTrackQueue: Boolean,
   ): MediaPlayer.Commands {
     val playerCommandsBuilder = MediaSession.ConnectionResult.DEFAULT_PLAYER_COMMANDS.buildUpon()
 
@@ -288,6 +294,11 @@ class MediaSessionCommandManager(private val automotive: Boolean, searchAvailabl
 
     if (live) {
       playerCommandsBuilder.remove(MediaPlayer.COMMAND_SEEK_IN_CURRENT_MEDIA_ITEM)
+    }
+
+    if (singleTrackQueue) {
+      // Removes the "Queue" button on Android Auto's "Now Playing" screen.
+      playerCommandsBuilder.remove(MediaPlayer.COMMAND_GET_TIMELINE)
     }
 
     return playerCommandsBuilder.build()
