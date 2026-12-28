@@ -5,9 +5,12 @@ import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.common.TrackSelectionParameters
+import androidx.media3.common.audio.AudioProcessor
 import androidx.media3.datasource.cache.SimpleCache
 import androidx.media3.exoplayer.DefaultRenderersFactory
 import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.exoplayer.audio.AudioSink
+import androidx.media3.exoplayer.audio.DefaultAudioSink
 import androidx.media3.exoplayer.upstream.DefaultBandwidthMeter
 import com.audiobrowser.model.PlayerSetupOptions
 import com.audiobrowser.util.AndroidAudioContentTypeFactory
@@ -54,7 +57,24 @@ internal fun buildPlayerEngine(
   isCurrent: (MediaItem) -> Boolean,
   resolveMediaConfig: (url: String, track: Track) -> MediaRequestConfig?,
 ): PlayerEngine {
-  val renderer = DefaultRenderersFactory(context)
+  val renderer = object : DefaultRenderersFactory(context) {
+    override fun buildAudioSink(
+      context: Context,
+      enableFloatOutput: Boolean,
+      enableAudioOutputPlaybackParams: Boolean,
+    ): AudioSink? {
+      val processors = mutableListOf<AudioProcessor>()
+      if (options.downSamplingProcessor) {
+        processors.add(DownSamplingAudioProcessor())
+      }
+
+      return DefaultAudioSink.Builder(context)
+        .setAudioProcessorChain(
+          DefaultAudioSink.DefaultAudioProcessorChain(*processors.toTypedArray())
+        )
+        .build()
+    }
+  }
   renderer.setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_PREFER)
 
   val bandwidthMeter = DefaultBandwidthMeter.Builder(context).build()

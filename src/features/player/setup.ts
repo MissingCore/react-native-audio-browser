@@ -838,6 +838,7 @@ export async function setupPlayer(
     singleTrackQueue,
     skipSilence,
     remoteButtonLayout,
+    downsamplingProcessor,
     ...androidSetup
   } = android
   const {
@@ -866,7 +867,8 @@ export async function setupPlayer(
         appKilledPlaybackBehavior,
         singleTrackQueue,
         skipSilence,
-        remoteButtonLayout
+        remoteButtonLayout,
+        downsamplingProcessor
       })
     ),
     ...nonEmpty('ios', iosUpdate)
