@@ -443,6 +443,15 @@ export interface AndroidSetupOptions extends AndroidUpdateOptions {
    * @default 'none'
    */
   wakeMode?: AndroidPlayerWakeMode
+
+  /**
+   * Whether to enable the DownSamplingAudioProcessor on Android's audio pipeline.
+   * When `true`, audio will be downsampled when needed to avoid very high sample
+   * rates exceeding device limits.
+   *
+   * @default false
+   */
+  downsamplingProcessor?: boolean
 }
 
 /** iOS setup options: the audio-session fields plus the iOS runtime options. */
