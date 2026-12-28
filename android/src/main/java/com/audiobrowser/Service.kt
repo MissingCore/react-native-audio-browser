@@ -22,8 +22,10 @@ import com.margelo.nitro.audiobrowser.AppKilledPlaybackBehavior
 import kotlin.system.exitProcess
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.cancelChildren
 import kotlinx.coroutines.isActive
+import kotlinx.coroutines.runBlocking
 import timber.log.Timber
 
 /**
@@ -156,6 +158,10 @@ class Service : MediaLibraryService(), MediaSessionService.Listener {
         if (carConnected) {
           Timber.d("A car is connected - pausing instead of stopping")
           player.pause()
+          runBlocking {
+            player.getCallbacks()?.handleBeforeServiceKilled(false)
+            delay(500)
+          }
           stopForeground(STOP_FOREGROUND_REMOVE)
         } else {
           Timber.d("No car connected - stopping playback, moduleBound = $moduleBound")
@@ -187,6 +193,10 @@ class Service : MediaLibraryService(), MediaSessionService.Listener {
     player.sleepTimer.clear()
     player.clear()
     player.stop()
+    runBlocking {
+      player.getCallbacks()?.handleBeforeServiceKilled(true)
+      delay(500)
+    }
     stopForeground(STOP_FOREGROUND_REMOVE)
   }
 
