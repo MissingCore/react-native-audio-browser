@@ -214,6 +214,7 @@ class PlaybackStateStore(private val player: Player) {
       shuffleEnabled,
       playbackPitch,
       playbackSpeed,
+      replayGainEnabled,
       queue,
       queueIndex,
     )
@@ -341,7 +342,7 @@ class PlaybackStateStore(private val player: Player) {
     private const val KEY_TRACK = "track"
     private const val KEY_QUEUE = "queue"
     private const val KEY_QUEUE_INDEX = "queue_index"
-    private const val KEY_REPLAYGAIN_ENABLED = "replayGain_enabled
+    private const val KEY_REPLAYGAIN_ENABLED = "replayGain_enabled"
     internal const val PERIODIC_SAVE_INTERVAL_MS = 5000L
   }
 }
