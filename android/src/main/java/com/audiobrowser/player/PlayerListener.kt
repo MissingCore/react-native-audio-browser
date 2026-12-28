@@ -130,6 +130,9 @@ class PlayerListener(private val player: Player) : MediaPlayer.Listener {
     // It also emits onNowPlayingChanged.
     player.nowPlaying.render()
 
+    // Apply replay gain for the new track (or clear if undefined)
+    player.applyReplayGainForCurrentTrack()
+
     player.startRetryLoad()
 
     // Emits on its own: the incoming track may hold LOADING/BUFFERING and emit no state change.
