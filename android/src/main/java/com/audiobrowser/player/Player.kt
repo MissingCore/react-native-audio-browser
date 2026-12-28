@@ -285,6 +285,7 @@ internal constructor(
     get() = replayGainEnabledInternal
     set(value) {
       replayGainEnabledVersion++
+      playbackStateStore.replayGainEnabled = value
       replayGainEnabledInternal = value
       if (::exoPlayer.isInitialized) {
         applyReplayGainForCurrentTrack()
