@@ -267,6 +267,8 @@ export interface AudioBrowser extends HybridObject<{
   setShuffleEnabled(enabled: boolean): void
   getPlaybackError(): PlaybackError | undefined
   retry(): void
+  setReplayGainEnabled(enabled: boolean): void
+  getReplayGainEnabled(): boolean
   getSleepTimer(): SleepTimer
   /**
    * Stops playback after `seconds`. When `fadeDuration` is given, the volume

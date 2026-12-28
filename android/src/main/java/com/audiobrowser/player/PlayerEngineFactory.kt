@@ -56,6 +56,7 @@ internal fun buildPlayerEngine(
   onLoadFailure: (exception: IOException, inPlace: Boolean) -> Unit,
   isCurrent: (MediaItem) -> Boolean,
   resolveMediaConfig: (url: String, track: Track) -> MediaRequestConfig?,
+  replayGainProcessor: ReplayGainAudioProcessor
 ): PlayerEngine {
   val renderer = object : DefaultRenderersFactory(context) {
     override fun buildAudioSink(
@@ -67,6 +68,7 @@ internal fun buildPlayerEngine(
       if (options.downsamplingProcessor) {
         processors.add(DownSamplingAudioProcessor())
       }
+      processors.add(replayGainProcessor)
 
       return DefaultAudioSink.Builder(context)
         .setAudioProcessorChain(

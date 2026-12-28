@@ -1119,6 +1119,15 @@ class AudioBrowser : HybridAudioBrowserSpec(), ServiceConnection {
     commandPlayer("setEqualizerLevels") { player -> player.equalizer.setLevels(levels) }
 
   // ============================================================================
+  // MARK: ReplayGain (Android only)
+  // ============================================================================
+
+  override fun getReplayGainEnabled(): Boolean = playerSnapshot.replayGainEnabled
+
+  override fun setReplayGainEnabled(enabled: Boolean) =
+    commandPlayer("setReplayGainEnabled") { player -> player.replayGainEnabled = enabled }
+
+  // ============================================================================
   // MARK: Sleep Timer
   // ============================================================================
 
@@ -1420,6 +1429,7 @@ class AudioBrowser : HybridAudioBrowserSpec(), ServiceConnection {
         tracks =
           if (previous.queueVersion == version) previous.tracks else player?.tracks ?: emptyArray(),
         queueVersion = version,
+        replayGainEnabled = player?.replayGainEnabled ?: false,
       )
   }
 

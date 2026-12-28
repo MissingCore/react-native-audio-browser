@@ -19,4 +19,5 @@ internal data class BridgePlayerSnapshot(
   val rate: Double = 1.0,
   val tracks: Array<Track> = emptyArray(),
   val queueVersion: Double = -1.0,
+  val replayGainEnabled: Boolean = false,
 )

@@ -26,6 +26,7 @@ internal object PlaybackRestore {
     val clearGeneration: Int,
     val repeatModeVersion: Int,
     val shuffleVersion: Int,
+    val replayGainEnabledVersion: Int,
   ) {
     companion object {
       fun capture(player: Player) =
@@ -34,6 +35,7 @@ internal object PlaybackRestore {
           clearGeneration = PlaybackStateStore.clearGeneration,
           repeatModeVersion = player.repeatModeVersion,
           shuffleVersion = player.shuffleVersion,
+          replayGainEnabledVersion = player.replayGainEnabledVersion,
         )
     }
   }
@@ -124,6 +126,7 @@ internal object PlaybackRestore {
       expanded,
       restoreRepeatMode = player.repeatModeVersion == baseline.repeatModeVersion,
       restoreShuffle = player.shuffleVersion == baseline.shuffleVersion,
+      restoreReplayGainEnabled = player.replayGainEnabledVersion == baseline.replayGainEnabledVersion,
     )
   }
 }

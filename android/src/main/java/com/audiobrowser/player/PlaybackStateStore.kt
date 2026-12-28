@@ -41,6 +41,7 @@ class PlaybackStateStore(private val player: Player) {
     val shuffleEnabled: Boolean,
     val playbackPitch: Float,
     val playbackSpeed: Float,
+    val replayGainEnabled: Boolean,
     /**
      * The queue [track] was current in, at [queueIndex]; null in a save from before it was kept.
      */
@@ -81,6 +82,12 @@ class PlaybackStateStore(private val player: Player) {
     get() = prefs.getFloat(KEY_PLAYBACK_SPEED, 1.0f)
     set(value) {
       prefs.edit { putFloat(KEY_PLAYBACK_SPEED, value) }
+    }
+
+  var replayGainEnabled: Boolean
+    get() = prefs.getBoolean(KEY_REPLAYGAIN_ENABLED, false)
+    set(value) {
+      prefs.edit { putBoolean(KEY_REPLAYGAIN_ENABLED, value) }
     }
 
   private val scope = MainScope()
@@ -169,9 +176,11 @@ class PlaybackStateStore(private val player: Player) {
     state: PersistedState,
     restoreRepeatMode: Boolean = true,
     restoreShuffle: Boolean = true,
+    restoreReplayGainEnabled: Boolean = true,
   ) {
     if (restoreRepeatMode) player.repeatMode = state.repeatMode
     if (restoreShuffle) player.shuffleMode = state.shuffleEnabled
+    if (restoreReplayGainEnabled) player.replayGainEnabled = state.replayGainEnabled
     // ExoPlayer throws on a non-positive speed; a corrupted prefs file holding one would fail
     // every resume for good, since the value stays persisted.
     if (state.playbackPitch > 0f) player.playbackPitch = state.playbackPitch
@@ -205,6 +214,7 @@ class PlaybackStateStore(private val player: Player) {
       shuffleEnabled,
       playbackPitch,
       playbackSpeed,
+      replayGainEnabled,
       queue,
       queueIndex,
     )
@@ -269,6 +279,7 @@ class PlaybackStateStore(private val player: Player) {
         put("favorited", track.favorited)
         put("live", track.live)
         put("icyCharset", track.icyCharset)
+        put("replayGain", track.replayGain)
       }
 
     internal fun trackFromJson(json: String): Track? =
@@ -316,6 +327,8 @@ class PlaybackStateStore(private val player: Player) {
           else null,
         live = if (obj.has("live") && !obj.isNull("live")) obj.getBoolean("live") else null,
         icyCharset = obj.optString("icyCharset").takeIf { it.isNotEmpty() },
+        replayGain =
+          if (obj.has("replayGain") && !obj.isNull("replayGain")) obj.getDouble("replayGain") else null,
         // Not persisted: resumption re-browses the contextual path, which supplies requests.
         request = null,
       )
@@ -329,6 +342,7 @@ class PlaybackStateStore(private val player: Player) {
     private const val KEY_TRACK = "track"
     private const val KEY_QUEUE = "queue"
     private const val KEY_QUEUE_INDEX = "queue_index"
+    private const val KEY_REPLAYGAIN_ENABLED = "replayGain_enabled"
     internal const val PERIODIC_SAVE_INTERVAL_MS = 5000L
   }
 }
