@@ -15,7 +15,7 @@ internal data class BridgePlayerSnapshot(
   val repeatMode: RepeatMode = RepeatMode.OFF,
   val shuffleEnabled: Boolean = false,
   val volume: Double = 1.0,
-  val pitch: Double: 1.0,
+  val pitch: Double = 1.0,
   val rate: Double = 1.0,
   val tracks: Array<Track> = emptyArray(),
   val queueVersion: Double = -1.0,
