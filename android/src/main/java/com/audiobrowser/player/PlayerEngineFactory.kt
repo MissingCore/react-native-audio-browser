@@ -64,7 +64,7 @@ internal fun buildPlayerEngine(
       enableAudioOutputPlaybackParams: Boolean,
     ): AudioSink? {
       val processors = mutableListOf<AudioProcessor>()
-      if (options.downSamplingProcessor) {
+      if (options.downsamplingProcessor) {
         processors.add(DownSamplingAudioProcessor())
       }
 
