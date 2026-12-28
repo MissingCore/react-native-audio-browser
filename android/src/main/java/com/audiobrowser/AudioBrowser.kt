@@ -1123,7 +1123,7 @@ class AudioBrowser : HybridAudioBrowserSpec(), ServiceConnection {
   // ============================================================================
 
   override fun getReplayGainEnabled(): Boolean =
-    readPlayer(null) { player -> player.replayGainEnabled }
+    readPlayer(false) { player -> player.replayGainEnabled }
 
   override fun setReplayGainEnabled(enabled: Boolean) =
     commandPlayer("setReplayGainEnabled") { player -> player.replayGainEnabled = enabled }
