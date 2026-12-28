@@ -277,10 +277,14 @@ internal constructor(
 
   /** Applies replay gain adjustment to the audio buffer. Created lazily on first setup. */
   private var replayGainProcessor: ReplayGainAudioProcessor? = null
+
+  internal var replayGainEnabledVersion = 0
+    private set
   private var replayGainEnabledInternal = false
   var replayGainEnabled: Boolean
     get() = replayGainEnabledInternal
     set(value) {
+      replayGainEnabledVersion++
       replayGainEnabledInternal = value
       if (::exoPlayer.isInitialized) {
         applyReplayGainForCurrentTrack()
@@ -1024,8 +1028,9 @@ internal constructor(
     expanded: ExpandedQueue?,
     restoreRepeatMode: Boolean,
     restoreShuffle: Boolean,
+    restoreReplayGainEnabled: Boolean,
   ) {
-    playbackStateStore.restore(state, restoreRepeatMode, restoreShuffle)
+    playbackStateStore.restore(state, restoreRepeatMode, restoreShuffle, restoreReplayGainEnabled)
     val queue = PlaybackRestore.queue(state, expanded)
     val load = playWhenReady
     // An emptied engine sits in ENDED, where setting items loads them without a prepare().
