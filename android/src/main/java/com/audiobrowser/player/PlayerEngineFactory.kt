@@ -72,6 +72,7 @@ internal fun buildPlayerEngine(
         .setAudioProcessorChain(
           DefaultAudioSink.DefaultAudioProcessorChain(*processors.toTypedArray())
         )
+        .setEnableAudioOutputPlaybackParameters(enableAudioOutputPlaybackParams)
         .build()
     }
   }
