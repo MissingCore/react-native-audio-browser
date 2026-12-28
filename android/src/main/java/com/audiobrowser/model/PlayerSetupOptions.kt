@@ -75,6 +75,7 @@ data class PlayerSetupOptions(
   @Transient var remoteOutputs: RemoteOutputsOptions? = null,
   @Transient var restore: Boolean = false,
   var downsamplingProcessor: Boolean = false,
+  var allowedArtworkParentPaths: List<String>? = null,
 ) {
   val automaticBuffer: Boolean
     get() = rebufferBufferMs == null
@@ -119,6 +120,7 @@ data class PlayerSetupOptions(
           }
       }
       android.downsamplingProcessor?.let { downsamplingProcessor = it }
+      android.allowedArtworkParentPaths?.let { allowedArtworkParentPaths = it.toList() }
     }
 
     options.retry?.let {
