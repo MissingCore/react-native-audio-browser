@@ -38,7 +38,6 @@ data class PlayerUpdateOptions(
     AppKilledPlaybackBehavior.STOP_PLAYBACK_AND_REMOVE_NOTIFICATION,
   var singleTrackQueue: Boolean = false,
   var skipSilence: Boolean = false,
-  var downsamplingProcessor: Boolean = false,
 ) {
   companion object {
     const val DEFAULT_JUMP_INTERVAL_SECONDS = 15.0
@@ -66,8 +65,6 @@ data class PlayerUpdateOptions(
 
       androidOptions.skipSilence?.let { skipSilence = it }
 
-      androidOptions.downsamplingProcessor?.let { downsamplingProcessor = it }
-
       androidOptions.remoteButtonLayout?.let { variant ->
         remoteButtonLayout =
           when (variant) {
@@ -86,7 +83,6 @@ data class PlayerUpdateOptions(
           appKilledPlaybackBehavior = appKilledPlaybackBehavior,
           singleTrackQueue = singleTrackQueue,
           skipSilence = skipSilence,
-          downsamplingProcessor = downsamplingProcessor,
           remoteButtonLayout =
             remoteButtonLayout?.let { Variant_NullType_RemoteButtonLayout.create(it) },
         ),

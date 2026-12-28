@@ -74,6 +74,7 @@ data class PlayerSetupOptions(
   @Transient var nowPlayingMetadataFormatter: NowPlayingFormatter? = null,
   @Transient var remoteOutputs: RemoteOutputsOptions? = null,
   @Transient var restore: Boolean = false,
+  var downsamplingProcessor: Boolean = false,
 ) {
   val automaticBuffer: Boolean
     get() = rebufferBufferMs == null
@@ -117,6 +118,7 @@ data class PlayerSetupOptions(
             }
           }
       }
+      android.downsamplingProcessor?.let { downsamplingProcessor = it }
     }
 
     options.retry?.let {

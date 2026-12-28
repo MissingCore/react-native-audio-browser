@@ -138,9 +138,6 @@ internal constructor(
   val singleTrackQueue: Boolean
     get() = options.singleTrackQueue
 
-  val downsamplingProcessor: Boolean
-    get() = options.downsamplingProcessor
-
   private var options = PlayerUpdateOptions()
   private val mainHandler = Handler(Looper.getMainLooper())
 
@@ -1755,7 +1752,6 @@ internal constructor(
     val appKilledPlaybackBehaviorChanged =
       previousOptions.appKilledPlaybackBehavior != options.appKilledPlaybackBehavior
     val singleTrackQueueChanged = previousOptions.singleTrackQueue != options.singleTrackQueue
-    val downsamplingProcessorChanged = previousOptions.downsamplingProcessor != options.downsamplingProcessor
 
     val hasChanged =
       skipSilenceChanged ||
@@ -1765,8 +1761,7 @@ internal constructor(
         capabilitiesChanged ||
         remoteButtonLayoutChanged ||
         appKilledPlaybackBehaviorChanged ||
-        singleTrackQueueChanged ||
-        downsamplingProcessorChanged
+        singleTrackQueueChanged
 
     if (skipSilenceChanged) {
       skipSilence = options.skipSilence

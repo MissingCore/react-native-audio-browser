@@ -361,15 +361,6 @@ export interface AndroidOptions {
    * @platform android
    */
   remoteButtonLayout: RemoteButtonLayout | null
-
-  /**
-   * Whether to enable the DownSamplingAudioProcessor on Android's audio pipeline.
-   * When `true`, audio will be downsampled when needed to avoid very high sample
-   * rates exceeding device limits.
-   *
-   * @default false
-   */
-  downsamplingProcessor: boolean
 }
 
 /**
@@ -410,15 +401,6 @@ export interface AndroidUpdateOptions {
    * @platform android
    */
   remoteButtonLayout?: RemoteButtonLayout | null
-
-  /**
-   * Whether to enable the DownSamplingAudioProcessor on Android's audio pipeline.
-   * When `true`, audio will be downsampled when needed to avoid very high sample
-   * rates exceeding device limits.
-   *
-   * @default false
-   */
-  downsamplingProcessor?: boolean
 }
 
 /**
@@ -430,7 +412,6 @@ export interface NitroAndroidUpdateOptions {
   singleTrackQueue?: boolean
   skipSilence?: boolean
   remoteButtonLayout?: RemoteButtonLayout | null
-  downsamplingProcessor?: boolean
 }
 
 /**
