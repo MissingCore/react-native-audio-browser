@@ -249,6 +249,8 @@ export interface AudioBrowser extends HybridObject<{
   seekToLiveEdge(): void
   setVolume(level: number): void
   getVolume(): number
+  setPitch(pitch: number): void
+  getPitch(): number
   setRate(rate: number): void
   getRate(): number
   getProgress(): Progress

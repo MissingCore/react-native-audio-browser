@@ -920,6 +920,17 @@ class AudioBrowser : HybridAudioBrowserSpec(), ServiceConnection {
 
   override fun getVolume(): Double = playerSnapshot.volume
 
+  override fun setPitch(pitch: Double) {
+    val frequency = pitch.toFloat()
+    if (!(frequency > 0)) {
+      commandPlayer("setPitch") { it.playbackPitch = frequency }
+      return
+    }
+    commandPlayerAsync("setPitch") { it.playbackPitch = frequency }
+  }
+
+  override fun getPitch(): Double = playerSnapshot.pitch
+
   override fun setRate(rate: Double) {
     val speed = rate.toFloat()
     if (!(speed > 0)) {
@@ -1404,6 +1415,7 @@ class AudioBrowser : HybridAudioBrowserSpec(), ServiceConnection {
         repeatMode = player?.repeatMode ?: pendingRepeatMode ?: RepeatMode.OFF,
         shuffleEnabled = player?.shuffleMode ?: false,
         volume = player?.volume?.toDouble() ?: 1.0,
+        pitch = player?.playbackPitch?.toDouble() ?: 1.0,
         rate = player?.playbackSpeed?.toDouble() ?: 1.0,
         tracks =
           if (previous.queueVersion == version) previous.tracks else player?.tracks ?: emptyArray(),
