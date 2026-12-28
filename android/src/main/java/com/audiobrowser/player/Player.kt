@@ -279,13 +279,13 @@ internal constructor(
   private var replayGainProcessor: ReplayGainAudioProcessor? = null
   private var replayGainEnabledInternal = false
   var replayGainEnabled: Boolean
-  get() = replayGainEnabledInternal
-  set(value) {
-    replayGainEnabledInternal = value
-    if (::exoPlayer.isInitialized) {
-      applyReplayGainForCurrentTrack()
+    get() = replayGainEnabledInternal
+    set(value) {
+      replayGainEnabledInternal = value
+      if (::exoPlayer.isInitialized) {
+        applyReplayGainForCurrentTrack()
+      }
     }
-  }
 
   /**
    * Applies replay gain for the currently playing track if:
@@ -793,7 +793,7 @@ internal constructor(
         onLoadFailure = ::onLoadFailure,
         isCurrent = { it.mediaId == playingMediaId },
         resolveMediaConfig = { url, track -> browser?.getMediaRequestConfig(url, track) },
-        replayGainProcessor,
+        replayGainProcessor!!,
       )
     loadControl = engine.loadControl
     mediaFactory = engine.mediaFactory
