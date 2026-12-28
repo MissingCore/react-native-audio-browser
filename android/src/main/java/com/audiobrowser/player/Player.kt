@@ -11,6 +11,7 @@ import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
 import androidx.media3.common.PlaybackException
+import androidx.media3.common.PlaybackParameters
 import androidx.media3.common.Player as MediaPlayer
 import androidx.media3.common.Timeline
 import androidx.media3.database.StandaloneDatabaseProvider
@@ -487,10 +488,31 @@ internal constructor(
       sessionPlayer.volume = clamped
     }
 
+  var playbackPitch: Float
+    get() = sessionPlayer.playbackParameters.pitch
+    set(value) {
+      // Preserve current speed when changing pitch
+      val currentSpeed = sessionPlayer.playbackParameters.speed
+      val wasPlayWhenReady = sessionPlayer.playWhenReady
+
+      // Pausing playback before updating parameters solves the issue that
+      // `setEnableAudioOutputPlaybackParameters(true)` also fixed, but without
+      // delaying the AudioProcesors.
+      try {
+        sessionPlayer.playWhenReady = false
+        sessionPlayer.setPlaybackParameters(PlaybackParameters(currentSpeed, value))
+        sessionPlayer.seekTo(sessionPlayer.currentPosition)
+      } finally {
+        playWhenReady = wasPlayWhenReady
+      }
+    }
+
   var playbackSpeed: Float
     get() = sessionPlayer.playbackParameters.speed
     set(value) {
-      sessionPlayer.setPlaybackSpeed(value)
+      // Preserve current pitch when changing speed
+      val currentPitch = sessionPlayer.playbackParameters.pitch
+      sessionPlayer.setPlaybackParameters(PlaybackParameters(value, currentPitch))
     }
 
   val isPlaying

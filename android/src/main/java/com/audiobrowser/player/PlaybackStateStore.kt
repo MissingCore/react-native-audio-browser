@@ -39,6 +39,7 @@ class PlaybackStateStore(private val player: Player) {
     val positionMs: Long,
     val repeatMode: RepeatMode,
     val shuffleEnabled: Boolean,
+    val playbackPitch: Float,
     val playbackSpeed: Float,
     /**
      * The queue [track] was current in, at [queueIndex]; null in a save from before it was kept.
@@ -68,6 +69,12 @@ class PlaybackStateStore(private val player: Player) {
     get() = prefs.getBoolean(KEY_SHUFFLE_ENABLED, false)
     set(value) {
       prefs.edit { putBoolean(KEY_SHUFFLE_ENABLED, value) }
+    }
+
+  var playbackPitch: Float
+    get() = prefs.getFloat(KEY_PLAYBACK_PITCH, 1.0f)
+    set(value) {
+      prefs.edit { putFloat(KEY_PLAYBACK_PITCH, value) }
     }
 
   var playbackSpeed: Float
@@ -155,7 +162,7 @@ class PlaybackStateStore(private val player: Player) {
   }
 
   /**
-   * Applies [state]'s repeat mode, shuffle and speed to the player, which emits option-change
+   * Applies [state]'s repeat mode, shuffle, pitch and speed to the player, which emits option-change
    * events. Main thread only. The caller sets up the queue.
    */
   fun restore(
@@ -167,10 +174,11 @@ class PlaybackStateStore(private val player: Player) {
     if (restoreShuffle) player.shuffleMode = state.shuffleEnabled
     // ExoPlayer throws on a non-positive speed; a corrupted prefs file holding one would fail
     // every resume for good, since the value stays persisted.
+    if (state.playbackPitch > 0f) player.playbackPitch = state.playbackPitch
     if (state.playbackSpeed > 0f) player.playbackSpeed = state.playbackSpeed
 
     Timber.d(
-      "Restored player settings: repeatMode=${state.repeatMode}, shuffle=${state.shuffleEnabled}, speed=${state.playbackSpeed}"
+      "Restored player settings: repeatMode=${state.repeatMode}, shuffle=${state.shuffleEnabled}, pitch=${state.playbackPitch}, speed=${state.playbackSpeed}"
     )
   }
 
@@ -195,6 +203,7 @@ class PlaybackStateStore(private val player: Player) {
       positionMs,
       repeatMode,
       shuffleEnabled,
+      playbackPitch,
       playbackSpeed,
       queue,
       queueIndex,
@@ -315,6 +324,7 @@ class PlaybackStateStore(private val player: Player) {
     private const val KEY_POSITION_MS = "position_ms"
     private const val KEY_REPEAT_MODE = "repeat_mode"
     private const val KEY_SHUFFLE_ENABLED = "shuffle_enabled"
+    private const val KEY_PLAYBACK_PITCH = "playback_pitch"
     private const val KEY_PLAYBACK_SPEED = "playback_speed"
     private const val KEY_TRACK = "track"
     private const val KEY_QUEUE = "queue"
