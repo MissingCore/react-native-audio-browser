@@ -194,7 +194,7 @@ class Service : MediaLibraryService(), MediaSessionService.Listener {
     player.clear()
     player.stop()
     runBlocking {
-      player.getCallbacks()?.handleBeforeServiceKilled(false)
+      player.getCallbacks()?.handleBeforeServiceKilled(true)
       delay(500)
     }
     stopForeground(STOP_FOREGROUND_REMOVE)
