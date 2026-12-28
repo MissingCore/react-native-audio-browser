@@ -269,6 +269,7 @@ class PlaybackStateStore(private val player: Player) {
         put("favorited", track.favorited)
         put("live", track.live)
         put("icyCharset", track.icyCharset)
+        put("replayGain", track.replayGain)
       }
 
     internal fun trackFromJson(json: String): Track? =
@@ -316,6 +317,8 @@ class PlaybackStateStore(private val player: Player) {
           else null,
         live = if (obj.has("live") && !obj.isNull("live")) obj.getBoolean("live") else null,
         icyCharset = obj.optString("icyCharset").takeIf { it.isNotEmpty() },
+        replayGain =
+          if (obj.has("replayGain") && !obj.isNull("replayGain")) obj.getDouble("replayGain") else null,
         // Not persisted: resumption re-browses the contextual path, which supplies requests.
         request = null,
       )

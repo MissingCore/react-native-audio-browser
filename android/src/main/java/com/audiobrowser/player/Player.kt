@@ -275,6 +275,38 @@ internal constructor(
   private lateinit var loadControl: DynamicLoadControl
   private var automaticBufferManager: AutomaticBufferManager? = null
 
+  /** Applies replay gain adjustment to the audio buffer. Created lazily on first setup. */
+  private var replayGainProcessor: ReplayGainAudioProcessor? = null
+  private var replayGainEnabledInternal = false
+  var replayGainEnabled: Boolean
+  get() = replayGainEnabledInternal
+  set(value) {
+    replayGainEnabledInternal = value
+    if (::exoPlayer.isInitialized) {
+      applyReplayGainForCurrentTrack()
+    }
+  }
+
+  /**
+   * Applies replay gain for the currently playing track if:
+   *  1. Replay gain is enabled (`replayGainEnabledInternal = true`).
+   *  2. The track has a defined `replayGain`.
+   *
+   * Called automatically when media item transitions occur or when
+   * `replayGainEnabledInternal` changes.
+   */
+  internal fun applyReplayGainForCurrentTrack() {
+    if (!::exoPlayer.isInitialized) return
+    val track = currentTrack
+    if (track == null || !replayGainEnabledInternal) {
+      // Clear replay gain if it's disabled or no track is playing.
+      replayGainProcessor?.setReplayGain(null)
+      return
+    }
+
+    replayGainProcessor?.setReplayGain(track.replayGain)
+  }
+
   @Volatile private var browserRegistered = CompletableDeferred<AudioBrowser>()
   private var _coilBitmapLoader: CoilBitmapLoader? = null
 
@@ -748,6 +780,11 @@ internal constructor(
       cache = null
     }
 
+    // Lazily create ReplayGainAudioProcessor.
+    if (replayGainProcessor == null) {
+      replayGainProcessor = ReplayGainAudioProcessor()
+    }
+
     val engine =
       buildPlayerEngine(
         context,
@@ -756,6 +793,7 @@ internal constructor(
         onLoadFailure = ::onLoadFailure,
         isCurrent = { it.mediaId == playingMediaId },
         resolveMediaConfig = { url, track -> browser?.getMediaRequestConfig(url, track) },
+        replayGainProcessor,
       )
     loadControl = engine.loadControl
     mediaFactory = engine.mediaFactory
@@ -787,6 +825,9 @@ internal constructor(
       if (exoPlayer.playbackState != ExoPlayer.STATE_IDLE) setPlaybackState(PlaybackState.BUFFERING)
       // The new engine starts unsuppressed: an unchanged state would not re-derive it.
       refreshPlayingState()
+
+      // Apply replay gain for the current track when re-setting up
+      applyReplayGainForCurrentTrack()
     }
 
     setupAutomaticBufferManager(setupOptions.automaticBuffer)

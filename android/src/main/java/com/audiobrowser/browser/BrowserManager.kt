@@ -445,6 +445,7 @@ class BrowserManager(
         favorited = null,
         live = null,
         icyCharset = null,
+        replayGain = null,
       )
     )
   }
@@ -982,6 +983,7 @@ class BrowserManager(
           favorited = null,
           live = null,
           icyCharset = null,
+          replayGain = null,
         )
 
       synchronized(cacheLock) {

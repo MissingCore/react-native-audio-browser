@@ -41,4 +41,5 @@ fun ResolvedTrack.toTrack(): Track =
     favorited = favorited,
     live = live,
     icyCharset = icyCharset,
+    replayGain = replayGain,
   )

@@ -62,6 +62,7 @@ data class JsonResolvedTrack(
   val live: Boolean? = null,
   val icyCharset: String? = null,
   val carPlaySiriListButton: String? = null,
+  val replayGain: Double? = null,
 )
 
 @Serializable
@@ -85,6 +86,7 @@ data class JsonTrack(
   val favorited: Boolean? = null,
   val live: Boolean? = null,
   val icyCharset: String? = null,
+  val replayGain: Double? = null,
 )
 
 // `style` stays a raw JsonElement and maps leniently here (ADR 0011): a stale, wrong-typed or
@@ -180,6 +182,7 @@ fun JsonResolvedTrack.toNitro(requestedPath: String): ResolvedTrack {
     favorited = favorited,
     live = live,
     icyCharset = icyCharset,
+    replayGain = replayGain,
   )
 }
 
@@ -204,5 +207,6 @@ fun JsonTrack.toNitro(): Track {
     favorited = favorited,
     live = live,
     icyCharset = icyCharset,
+    replayGain = replayGain,
   )
 }

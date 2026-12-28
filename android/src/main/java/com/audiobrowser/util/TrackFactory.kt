@@ -94,6 +94,7 @@ object TrackFactory {
       favorited = null,
       live = null,
       icyCharset = null,
+      replayGain = null,
     )
   }
 
