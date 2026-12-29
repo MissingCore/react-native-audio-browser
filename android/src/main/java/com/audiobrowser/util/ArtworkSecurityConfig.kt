@@ -15,8 +15,9 @@ import java.io.File
  * - If `allowedArtworkParentPaths` is configured: Files must be directly under one
  *   of the specified parent paths (not in subfolders). Paths are resolved to canonicalize
  *   escaping sequences (e.g., "..").
- * - If `allowedArtworkParentPaths` is empty/unspecified: Default app directories
- *   are allowed, including subfolders.
+ * - If `allowedArtworkParentPaths` is unspecified: Default app directories are allowed,
+ *   including subfolders.
+ * - If `allowedArtworkParentPaths` is empty: No file paths are allowed.
  */
 object ArtworkSecurityConfig {
   @Volatile private var allowedCanonicalRoots: List<String> = emptyList()
@@ -29,9 +30,8 @@ object ArtworkSecurityConfig {
       return
     }
 
-    // Preserve current semantics for empty list (treated as no explicit policy),
-    // but enforce deny-by-default when a non-empty explicit list resolves to no roots.
-    explicitRootPolicyEnabled = roots.isNotEmpty()
+    // Any provided list is an explicit policy, including an empty list (deny all).
+    explicitRootPolicyEnabled = true
 
     val canonicalPaths = mutableListOf<String>()
 
@@ -86,8 +86,8 @@ object ArtworkSecurityConfig {
    * configured, the file must be directly under one of those paths (not in a subfolder).
    * Path escaping is resolved before checking (e.g., "..").
    *
-   * If `allowedArtworkParentPaths` is empty/unspecified, default app directories
-   * are checked, including subfolders.
+   * If `allowedArtworkParentPaths` is unspecified, default app directories are checked,
+   * including subfolders. An explicitly empty list denies all file paths.
    *
    * @param file The file to check
    * @param ctx Android context for accessing default app directories

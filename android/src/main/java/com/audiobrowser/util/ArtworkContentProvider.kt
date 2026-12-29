@@ -48,10 +48,12 @@ class ArtworkContentProvider : ContentProvider() {
 
     // Use our legacy handler for `file://` uri in our AudioBrowser `v0.1.0` fork.
     val sourceUri = ArtworkUris.extractSourceUri(uri)
-    if (sourceUri?.path != null && sourceUri?.scheme?.lowercase(Locale.ROOT) == ContentResolver.SCHEME_FILE) {
+    if (sourceUri?.path != null && sourceUri.scheme?.lowercase(Locale.ROOT) == ContentResolver.SCHEME_FILE) {
       val canonicalFile = File(sourceUri.path).canonicalFile
-      if (ArtworkSecurityConfig.isAllowedPath(canonicalFile, context)) {
-        return ParcelFileDescriptor.open(canonicalFile, ParcelFileDescriptor.MODE_READ_ONLY)
+      return if (ArtworkSecurityConfig.isAllowedPath(canonicalFile, context)) {
+        ParcelFileDescriptor.open(canonicalFile, ParcelFileDescriptor.MODE_READ_ONLY)
+      } else {
+        null
       }
     }
 
