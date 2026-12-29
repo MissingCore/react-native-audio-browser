@@ -43,6 +43,7 @@ import com.audiobrowser.remote.RemotePlayback
 import com.audiobrowser.remote.RemoteUrls
 import com.audiobrowser.sonos.SonosRemote
 import com.audiobrowser.util.ArtworkRoutes
+import com.audiobrowser.util.ArtworkSecurityConfig
 import com.audiobrowser.util.Automotive
 import com.audiobrowser.util.BrowserPathHelper
 import com.audiobrowser.util.CoilBitmapLoader
@@ -712,6 +713,10 @@ internal constructor(
       setupOptions.nowPlayingMetadataFormatter?.let { f ->
         { params -> f.invoke(params).awaitOrTimeout() }
       }
+
+    // Apply artwork security config so ArtworkProvider knows which file parents
+    // are allowed to be served via the app-local content:// provider.
+    ArtworkSecurityConfig.setAllowedContentRoots(context, setupOptions.allowedArtworkParentPaths)
 
     setupEngine(setupOptions)
     if (remoteOutputs.apply(setupOptions.remoteOutputs, exoPlayer)) attachSessionPlayer()
