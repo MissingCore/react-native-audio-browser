@@ -59,7 +59,7 @@ object ArtworkUris {
     val scheme = parsed.scheme?.lowercase(Locale.ROOT) ?: return source
 
     // Already mapped by this provider.
-    if (scheme == ContentResolver.SCHEME_CONTENT && parsed.authority == authorityFor(ctx)) {
+    if (scheme == ContentResolver.SCHEME_CONTENT && parsed.authority == authorityFor(ctx.packageName)) {
       return source
     }
 
@@ -68,16 +68,16 @@ object ArtworkUris {
 
     return Uri.Builder()
       .scheme(ContentResolver.SCHEME_CONTENT)
-      .authority(authorityFor(ctx))
+      .authority(authorityFor(ctx.packageName))
       // A path is required for the file descriptor on the `content://` uri in the `path` query parameter to be detected in Android Auto.
       .appendPath("open")
-      .appendQueryParameter(PARAM_SOURCE_URI, source)
+      .appendQueryParameter(PATH, source)
       .build()
       .toString()
   }
 
   fun extractSourceUri(uri: Uri): Uri? {
-    val source = uri.getQueryParameter(PARAM_SOURCE_URI) ?: return null
+    val source = uri.getQueryParameter(PATH) ?: return null
     val parsed = Uri.parse(source)
     val scheme = parsed.scheme?.lowercase(Locale.ROOT) ?: return null
 
