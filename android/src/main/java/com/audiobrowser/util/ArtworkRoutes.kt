@@ -37,6 +37,7 @@ class ArtworkRoutes(val registry: BrowseArtworkRegistry, val packageName: String
    */
   fun publicUrl(uri: Uri): String? {
     if (uri.authority != authority) return uri.toString()
+    if (uri.path == "/open") return ArtworkUris.extractSourceUri(uri)?.toString()
     return ArtworkUris.parseToken(uri)?.let { registry.lookup(it)?.finalUrl }
   }
 }

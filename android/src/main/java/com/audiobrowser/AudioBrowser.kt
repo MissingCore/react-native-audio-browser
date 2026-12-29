@@ -36,6 +36,7 @@ import com.audiobrowser.player.PlaybackRestore
 import com.audiobrowser.player.PlaybackStateStore
 import com.audiobrowser.player.Player
 import com.audiobrowser.player.RegistrationTimeouts
+import com.audiobrowser.util.ArtworkSecurityConfig
 import com.audiobrowser.util.BatteryOptimizationHelper
 import com.audiobrowser.util.BatteryStatusMonitor
 import com.audiobrowser.util.BatteryWarningStore
@@ -839,6 +840,9 @@ class AudioBrowser : HybridAudioBrowserSpec(), ServiceConnection {
       optionsSnapshot = updateOptions.toNitro()
       options.repeatMode?.let { pendingRepeatMode = it }
       options.playWhenReady?.let { pendingPlayWhenReady = it }
+
+      // Register allowed artwork parent paths when we call `AudioBrowser.setupPlayer()`.
+      ArtworkSecurityConfig.setAllowedContentRoots(options.android?.artworkParentPaths?.toList())
 
       bindService()
 
