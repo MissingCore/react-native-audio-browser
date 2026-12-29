@@ -75,7 +75,7 @@ data class PlayerSetupOptions(
   @Transient var remoteOutputs: RemoteOutputsOptions? = null,
   @Transient var restore: Boolean = false,
   var downsamplingProcessor: Boolean = false,
-  @Transient var allowedArtworkParentPaths: List<String>? = null,
+  var allowedArtworkParentPaths: List<String>? = null,
 ) {
   val automaticBuffer: Boolean
     get() = rebufferBufferMs == null

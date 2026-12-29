@@ -714,15 +714,13 @@ internal constructor(
         { params -> f.invoke(params).awaitOrTimeout() }
       }
 
-    // Apply artwork security config so ArtworkProvider knows which file parents
-    // are allowed to be served via the app-local content:// provider.
-    ArtworkSecurityConfig.setAllowedContentRoots(context, setupOptions.allowedArtworkParentPaths)
-
     setupEngine(setupOptions)
     if (remoteOutputs.apply(setupOptions.remoteOutputs, exoPlayer)) attachSessionPlayer()
   }
 
   private fun setupEngine(setupOptions: PlayerSetupOptions) {
+    // Applied on every setup path, including the cold start from EngineOptionsStore.
+    ArtworkSecurityConfig.setAllowedContentRoots(context, setupOptions.allowedArtworkParentPaths)
     deferredSetup =
       setupOptions.takeIf { !::engineOptions.isInitialized || it.engineOptions() != engineOptions }
     rebuildIfDue()
