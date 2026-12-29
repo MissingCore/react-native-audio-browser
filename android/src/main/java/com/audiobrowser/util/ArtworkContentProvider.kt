@@ -44,8 +44,6 @@ class ArtworkContentProvider : ContentProvider() {
   override fun getType(uri: Uri): String = "image/*"
 
   override fun openFile(uri: Uri, mode: String): ParcelFileDescriptor? {
-    val context = context ?: return null
-
     // Use our legacy handler for `file://` uri in our AudioBrowser `v0.1.0` fork.
     val sourceUri = ArtworkUris.extractSourceUri(uri)
     if (sourceUri?.path != null && sourceUri.scheme?.lowercase(Locale.ROOT) == ContentResolver.SCHEME_FILE) {
@@ -60,6 +58,7 @@ class ArtworkContentProvider : ContentProvider() {
     val token = ArtworkUris.parseToken(uri) ?: return null
     val deps = ArtworkProviderDepsHolder.get() ?: return null
     val art: ResolvedArtwork = deps.registry.lookup(token) ?: return null
+    val context = context ?: return null
     if (!ArtworkUris.isServable(Uri.parse(art.finalUrl), context.packageName)) return null
 
     val sizeHint = deps.artworkSizeHint()
