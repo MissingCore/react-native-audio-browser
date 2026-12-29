@@ -78,7 +78,7 @@ object ArtworkUris {
   }
 
   fun extractSourceUri(uri: Uri): Uri? {
-    val source = uri.getQueryParameter("open") ?: return null
+    val source = uri.getQueryParameter(PARAM_SOURCE_URI) ?: return null
     val parsed = Uri.parse(source)
     val scheme = parsed.scheme?.lowercase(Locale.ROOT) ?: return null
 
