@@ -50,7 +50,7 @@ class ArtworkContentProvider : ContentProvider() {
     val sourceUri = ArtworkUris.extractSourceUri(uri)
     if (sourceUri?.path != null && sourceUri.scheme?.lowercase(Locale.ROOT) == ContentResolver.SCHEME_FILE) {
       val canonicalFile = File(sourceUri.path).canonicalFile
-      return if (ArtworkSecurityConfig.isAllowedPath(canonicalFile, context)) {
+      return if (ArtworkSecurityConfig.isAllowedPath(canonicalFile)) {
         ParcelFileDescriptor.open(canonicalFile, ParcelFileDescriptor.MODE_READ_ONLY)
       } else {
         null

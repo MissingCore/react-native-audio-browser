@@ -720,7 +720,7 @@ internal constructor(
 
   private fun setupEngine(setupOptions: PlayerSetupOptions) {
     // Applied on every setup path, including the cold start from EngineOptionsStore.
-    ArtworkSecurityConfig.setAllowedContentRoots(context, setupOptions.artworkParentPaths)
+    ArtworkSecurityConfig.setAllowedContentRoots(setupOptions.artworkParentPaths)
     deferredSetup =
       setupOptions.takeIf { !::engineOptions.isInitialized || it.engineOptions() != engineOptions }
     rebuildIfDue()

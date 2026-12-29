@@ -1,6 +1,5 @@
 package com.audiobrowser.util
 
-import android.content.Context
 import android.net.Uri
 import timber.log.Timber
 import java.io.File
@@ -20,7 +19,7 @@ import java.io.File
 object ArtworkSecurityConfig {
   @Volatile private var allowedCanonicalRoots: List<String> = emptyList()
 
-  fun setAllowedContentRoots(ctx: Context, roots: List<String>?) {
+  fun setAllowedContentRoots(roots: List<String>?) {
     if (roots == null) {
       allowedCanonicalRoots = emptyList()
       return
@@ -75,10 +74,9 @@ object ArtworkSecurityConfig {
    * Always reject if `artworkParentPaths` is unspecified or empty.
    *
    * @param file The file to check
-   * @param ctx Android context for accessing default app directories
    * @return true if the file is allowed, false otherwise
    */
-  fun isAllowedPath(file: File, ctx: Context): Boolean {
+  fun isAllowedPath(file: File): Boolean {
     return try {
       // Always reject if `artworkParentPaths` is unspecified or empty.
       if (allowedCanonicalRoots.isEmpty()) {
