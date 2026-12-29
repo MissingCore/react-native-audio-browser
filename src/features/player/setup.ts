@@ -454,14 +454,13 @@ export interface AndroidSetupOptions extends AndroidUpdateOptions {
   downsamplingProcessor?: boolean
 
   /**
-   * A list of allowed parent paths for artwork. When provided, `file://` artwork
-   * URIs will only be exposed to Android Auto if their file is directly under one
-   * of these parent paths. An empty list rejects all file paths.
+   * A list of allowed parent paths **we control** where we store artwork. Only `file://`
+   * URI artwork under the specified paths may be exposed so Android Auto can display
+   * them.
    *
-   * Each entry may be a `content://` or `file://` URI or a plain filesystem path.
-   * Content URIs that do not resolve to a file path are ignored.
+   * Can contain `content://` URI, `file://` URI, or a plain filesystem path.
    */
-   allowedArtworkParentPaths?: string[]
+   artworkParentPaths?: string[]
 }
 
 /** iOS setup options: the audio-session fields plus the iOS runtime options. */
