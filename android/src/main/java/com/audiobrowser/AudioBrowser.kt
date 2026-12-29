@@ -840,6 +840,9 @@ class AudioBrowser : HybridAudioBrowserSpec(), ServiceConnection {
       options.repeatMode?.let { pendingRepeatMode = it }
       options.playWhenReady?.let { pendingPlayWhenReady = it }
 
+      // Register allowed artwork parent paths when we call `AudioBrowser.setupPlayer()`.
+      ArtworkSecurityConfig.setAllowedContentRoots(context, options.allowedArtworkParentPaths)
+
       bindService()
 
       val obtained = PlayerOwner.obtain(context)
