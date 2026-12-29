@@ -12,6 +12,7 @@ object ArtworkUris {
   // Must match the provider's `android:authorities` in AndroidManifest.xml.
   const val AUTHORITY_SUFFIX = "audiobrowser.artwork"
   private const val PATH = "art"
+  private const val PARAM_SOURCE_URI = "src"
 
   fun authorityFor(packageName: String): String = "$packageName.$AUTHORITY_SUFFIX"
 
@@ -69,15 +70,15 @@ object ArtworkUris {
     return Uri.Builder()
       .scheme(ContentResolver.SCHEME_CONTENT)
       .authority(authorityFor(ctx.packageName))
-      // A path is required for the file descriptor on the `content://` uri in the `path` query parameter to be detected in Android Auto.
+      // A path is required for the file descriptor on the `content://` uri in the `src` query parameter to be detected in Android Auto.
       .appendPath("open")
-      .appendQueryParameter(PATH, source)
+      .appendQueryParameter(PARAM_SOURCE_URI, source)
       .build()
       .toString()
   }
 
   fun extractSourceUri(uri: Uri): Uri? {
-    val source = uri.getQueryParameter(PATH) ?: return null
+    val source = uri.getQueryParameter("open") ?: return null
     val parsed = Uri.parse(source)
     val scheme = parsed.scheme?.lowercase(Locale.ROOT) ?: return null
 

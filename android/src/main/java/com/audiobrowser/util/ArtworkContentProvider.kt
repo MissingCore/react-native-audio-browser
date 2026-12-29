@@ -1,6 +1,7 @@
 package com.audiobrowser.util
 
 import android.content.ContentProvider
+import android.content.ContentResolver
 import android.content.ContentValues
 import android.database.Cursor
 import android.graphics.Bitmap
@@ -10,6 +11,7 @@ import androidx.annotation.VisibleForTesting
 import com.audiobrowser.browser.ResolvedArtwork
 import java.io.File
 import java.io.IOException
+import java.util.Locale
 import java.util.concurrent.Semaphore
 import java.util.concurrent.TimeUnit
 import kotlin.coroutines.cancellation.CancellationException
@@ -39,13 +41,23 @@ class ArtworkContentProvider : ContentProvider() {
 
   override fun onCreate(): Boolean = true
 
-  override fun getType(uri: Uri): String = "image/png"
+  override fun getType(uri: Uri): String = "image/*"
 
   override fun openFile(uri: Uri, mode: String): ParcelFileDescriptor? {
+    val context = context ?: return null
+
+    // Use our legacy handler for `file://` uri in our AudioBrowser `v0.1.0` fork.
+    val sourceUri = ArtworkUriMapper.extractSourceUri(uri)
+    if (sourceUri && sourceUri.scheme?.lowercase(Locale.ROOT) == ContentResolver.SCHEME_FILE) {
+      val canonicalFile = File(sourceUri.path).canonicalFile
+      if (ArtworkSecurityConfig.isAllowedPath(canonicalFile, context)) {
+        return ParcelFileDescriptor.open(canonicalFile, ParcelFileDescriptor.MODE_READ_ONLY)
+      }
+    }
+
     val token = ArtworkUris.parseToken(uri) ?: return null
     val deps = ArtworkProviderDepsHolder.get() ?: return null
     val art: ResolvedArtwork = deps.registry.lookup(token) ?: return null
-    val context = context ?: return null
     if (!ArtworkUris.isServable(Uri.parse(art.finalUrl), context.packageName)) return null
 
     val sizeHint = deps.artworkSizeHint()
