@@ -8,7 +8,7 @@ import java.io.File
 /**
  * Holds configuration for artwork file roots and enforces security policies.
  *
- * The JS side can pass `content://`, `file://` or plain file paths as allowed roots.
+ * The JS side can pass `file://` or plain file paths as allowed roots.
  * This helper attempts to resolve them to canonical filesystem paths.
  *
  * Security model:
@@ -39,16 +39,9 @@ object ArtworkSecurityConfig {
             canonicalPaths.add(f.canonicalPath)
           }
           "content" -> {
-            // If the content URI includes a `src` query parameter that is a file:// URI,
-            // extract it and resolve to a filesystem path. Otherwise we cannot resolve
-            // the content provider's internal path here and will ignore the entry.
-            val src = uri.getQueryParameter("src")
-            if (src != null && src.startsWith("file://")) {
-              val f = File(Uri.parse(src).path ?: continue)
-              canonicalPaths.add(f.canonicalPath)
-            } else {
-              Timber.w("ArtworkSecurityConfig: content root $root cannot be resolved to a file path; ignoring")
-            }
+            // The goal is to render `file://` URIs, so passing a `content://`
+            // URI is counterintuitive.
+            continue
           }
           else -> {
             // Treat as plain filesystem path

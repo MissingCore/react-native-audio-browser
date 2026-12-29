@@ -458,7 +458,7 @@ export interface AndroidSetupOptions extends AndroidUpdateOptions {
    * URI artwork under the specified paths may be exposed so Android Auto can display
    * them.
    *
-   * Can contain `content://` URI, `file://` URI, or a plain filesystem path.
+   * Can contain `file://` URI or a plain filesystem path.
    */
    artworkParentPaths?: string[]
 }
