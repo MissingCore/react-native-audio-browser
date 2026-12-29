@@ -842,7 +842,7 @@ class AudioBrowser : HybridAudioBrowserSpec(), ServiceConnection {
       options.playWhenReady?.let { pendingPlayWhenReady = it }
 
       // Register allowed artwork parent paths when we call `AudioBrowser.setupPlayer()`.
-      ArtworkSecurityConfig.setAllowedContentRoots(context, options.allowedArtworkParentPaths)
+      ArtworkSecurityConfig.setAllowedContentRoots(options.android?.artworkParentPaths?.toList())
 
       bindService()
 
