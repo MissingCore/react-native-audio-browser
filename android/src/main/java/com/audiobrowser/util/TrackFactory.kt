@@ -191,7 +191,10 @@ object TrackFactory {
     SvgArtworkDetector.isSvgUrl(artworkUri(track)) ||
       SvgArtworkDetector.isSvgUrl(track.artwork?.url)
 
-  private fun artworkUri(track: Track): String? = track.artworkSource?.uri ?: track.artwork?.url
+  // Use transformed artworkSource.uri if available, otherwise fall back to original artwork.
+  // Then convert to a `content://` URI if possible.
+  private fun artworkUri(track: Track): String? = (track.artworkSource?.uri ?: track.artwork?.url)
+    ?.let { ArtworkUris.mapToLocalContentUri(it) }
 
   private fun metadataBuilder(track: Track, extras: Bundle): MediaMetadata.Builder =
     MediaMetadata.Builder()

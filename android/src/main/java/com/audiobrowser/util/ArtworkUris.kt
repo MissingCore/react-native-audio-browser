@@ -1,7 +1,11 @@
 package com.audiobrowser.util
 
+import android.content.ContentResolver
+import android.content.Context
 import android.net.Uri
+import com.margelo.nitro.NitroModules
 import java.security.MessageDigest
+import java.util.Locale
 
 /** Builds and parses the `content://<pkg>.audiobrowser.artwork/art/<token>` artwork URIs. */
 object ArtworkUris {
@@ -40,5 +44,44 @@ object ArtworkUris {
     val segments = uri.pathSegments
     if (segments.size != 2 || segments[0] != PATH) return null
     return segments[1].takeIf { it.isNotEmpty() }
+  }
+
+  /**
+   * Converts supported source URIs to an app-local content URI handled by ArtworkProvider.
+   * If `context` is omitted, Nitro's application context will be used when available.
+   * Returns the original URI string when no conversion is required or context is unavailable.
+   */
+  fun mapToLocalContentUri(source: String, context: Context? = NitroModules.applicationContext): String {
+    val ctx = context ?: return source
+
+    val parsed = Uri.parse(source)
+
+    val scheme = parsed.scheme?.lowercase(Locale.ROOT) ?: return source
+
+    // Already mapped by this provider.
+    if (scheme == ContentResolver.SCHEME_CONTENT && parsed.authority == authorityFor(ctx)) {
+      return source
+    }
+
+    // Only local Android-supported artwork schemes are rewritten.
+    if (scheme != ContentResolver.SCHEME_FILE) return source
+
+    return Uri.Builder()
+      .scheme(ContentResolver.SCHEME_CONTENT)
+      .authority(authorityFor(ctx))
+      // A path is required for the file descriptor on the `content://` uri in the `path` query parameter to be detected in Android Auto.
+      .appendPath("open")
+      .appendQueryParameter(PARAM_SOURCE_URI, source)
+      .build()
+      .toString()
+  }
+
+  fun extractSourceUri(uri: Uri): Uri? {
+    val source = uri.getQueryParameter(PARAM_SOURCE_URI) ?: return null
+    val parsed = Uri.parse(source)
+    val scheme = parsed.scheme?.lowercase(Locale.ROOT) ?: return null
+
+    if (scheme != ContentResolver.SCHEME_FILE) return null
+    return parsed
   }
 }
