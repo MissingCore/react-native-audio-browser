@@ -75,7 +75,7 @@ data class PlayerSetupOptions(
   @Transient var remoteOutputs: RemoteOutputsOptions? = null,
   @Transient var restore: Boolean = false,
   var downsamplingProcessor: Boolean = false,
-  var allowedArtworkParentPaths: List<String>? = null,
+  @Transient var allowedArtworkParentPaths: List<String>? = null,
 ) {
   val automaticBuffer: Boolean
     get() = rebufferBufferMs == null
@@ -83,7 +83,8 @@ data class PlayerSetupOptions(
   /**
    * A copy that equals another's when both build the same engine: without the now-playing options,
    * the remote outputs and the restore, which apply without a rebuild. A formatter is a new object
-   * on every setup call, so leaving it in would rebuild every time.
+   * on every setup call, so leaving it in would rebuild every time. `allowedArtworkParentPaths` is
+   * also not used by ExoPlayer, so can be ignored.
    */
   fun engineOptions() =
     copy(
@@ -91,6 +92,7 @@ data class PlayerSetupOptions(
       nowPlayingMetadataFormatter = null,
       remoteOutputs = null,
       restore = false,
+      allowedArtworkParentPaths = null,
     )
 
   fun update(options: NativeSetupPlayerOptions) {
