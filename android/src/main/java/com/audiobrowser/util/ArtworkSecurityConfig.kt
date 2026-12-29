@@ -6,32 +6,25 @@ import timber.log.Timber
 import java.io.File
 
 /**
- * Holds configuration for allowed artwork file roots and enforces security policies.
+ * Holds configuration for artwork file roots and enforces security policies.
  *
  * The JS side can pass `content://`, `file://` or plain file paths as allowed roots.
  * This helper attempts to resolve them to canonical filesystem paths.
  *
  * Security model:
- * - If `allowedArtworkParentPaths` is configured: Files must be directly under one
- *   of the specified parent paths (not in subfolders). Paths are resolved to canonicalize
+ * - If `artworkParentPaths` is configured: Files must be directly under one of the
+ *   specified parent paths (not in subfolders). Paths are resolved to canonicalize
  *   escaping sequences (e.g., "..").
- * - If `allowedArtworkParentPaths` is unspecified: Default app directories are allowed,
- *   including subfolders.
- * - If `allowedArtworkParentPaths` is empty: No file paths are allowed.
+ * - If `artworkParentPaths` is unspecified or empty: No file paths are allowed.
  */
 object ArtworkSecurityConfig {
   @Volatile private var allowedCanonicalRoots: List<String> = emptyList()
-  @Volatile private var explicitRootPolicyEnabled: Boolean = false
 
   fun setAllowedContentRoots(ctx: Context, roots: List<String>?) {
     if (roots == null) {
       allowedCanonicalRoots = emptyList()
-      explicitRootPolicyEnabled = false
       return
     }
-
-    // Any provided list is an explicit policy, including an empty list (deny all).
-    explicitRootPolicyEnabled = true
 
     val canonicalPaths = mutableListOf<String>()
 
@@ -82,12 +75,11 @@ object ArtworkSecurityConfig {
   }
 
   /**
-   * Checks if a file is allowed to be served. If `allowedArtworkParentPaths` is
-   * configured, the file must be directly under one of those paths (not in a subfolder).
+   * Checks if a file is allowed to be served. If `artworkParentPaths` is configured,
+   * the file must be directly under one of those paths (not in a subfolder).
    * Path escaping is resolved before checking (e.g., "..").
    *
-   * If `allowedArtworkParentPaths` is unspecified, default app directories are checked,
-   * including subfolders. An explicitly empty list denies all file paths.
+   * Always reject if `artworkParentPaths` is unspecified or empty.
    *
    * @param file The file to check
    * @param ctx Android context for accessing default app directories
@@ -95,48 +87,23 @@ object ArtworkSecurityConfig {
    */
   fun isAllowedPath(file: File, ctx: Context): Boolean {
     return try {
-      val filePath = file.canonicalPath
-
-      // If explicit allowed roots were configured, enforce direct-parent-only policy
-      if (explicitRootPolicyEnabled) {
-        return isDirectlyUnderAllowedRoots(filePath)
+      // Always reject if `artworkParentPaths` is unspecified or empty.
+      if (allowedCanonicalRoots.isEmpty()) {
+        return false
       }
 
-      // No explicit roots: check default app directories (allow subfolders)
-      val allowedRoots = listOfNotNull(
-        ctx.cacheDir?.canonicalPath,
-        ctx.filesDir?.canonicalPath,
-        ctx.externalCacheDir?.canonicalPath,
-        ctx.getExternalFilesDir(null)?.canonicalPath
-      )
-
-      for (rootPath in allowedRoots) {
-        if (filePath == rootPath || filePath.startsWith(rootPath + File.separator)) {
+      // Canonicalized to resolve escaping sequences.
+      val filePath = file.canonicalPath
+      for (root in allowedCanonicalRoots) {
+        val fileParent = File(filePath).parent ?: continue
+        // Check if file's parent directory is exactly the root (using canonical comparison)
+        if (fileParent == root) {
           return true
         }
       }
-
-      false
+      return false
     } catch (_: Exception) {
       false
     }
-  }
-
-  /**
-   * Checks if a file is directly under one of the allowed roots (not in a subfolder).
-   * The file path is canonicalized to resolve escaping sequences.
-   *
-   * @param filePath The canonical file path to check
-   * @return true if the file's parent directory is exactly one of the allowed roots
-   */
-  private fun isDirectlyUnderAllowedRoots(filePath: String): Boolean {
-    for (root in allowedCanonicalRoots) {
-      val fileParent = File(filePath).parent ?: continue
-      // Check if file's parent directory is exactly the root (using canonical comparison)
-      if (fileParent == root) {
-        return true
-      }
-    }
-    return false
   }
 }
