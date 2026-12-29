@@ -684,7 +684,7 @@ internal constructor(
       Timber.w(e, "Could not build the engine from the stored options; building the defaults")
       // A first build that failed past the engine's construction leaves that engine unreleased.
       if (::exoPlayer.isInitialized) exoPlayer.release()
-      setupEngine(PlayerSetupOptions())
+      setupEngine(PlayerSetupOptions(artworkParentPaths = stored.artworkParentPaths))
       // The previous engine's cache not yet released: the app's options stay for the next start.
       if (e is CacheFolderLockedException) EngineOptionsStore.save(context, stored)
     }
@@ -724,6 +724,9 @@ internal constructor(
     deferredSetup =
       setupOptions.takeIf { !::engineOptions.isInitialized || it.engineOptions() != engineOptions }
     rebuildIfDue()
+    if (::engineOptions.isInitialized) {
+      EngineOptionsStore.save(context, engineOptions, setupOptions.artworkParentPaths)
+    }
   }
 
   /**
@@ -747,7 +750,7 @@ internal constructor(
     deferredSetup = null
     buildEngine(options)
     engineOptions = options.engineOptions()
-    EngineOptionsStore.save(context, engineOptions)
+    EngineOptionsStore.save(context, engineOptions, options.artworkParentPaths)
   }
 
   /**

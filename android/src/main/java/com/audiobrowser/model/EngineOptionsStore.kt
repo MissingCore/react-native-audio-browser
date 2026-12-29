@@ -24,12 +24,20 @@ internal object EngineOptionsStore {
    * the time: a field the app left at a default then follows a library upgrade that changes it.
    */
   @Serializable
-  internal data class Stored(val defaults: PlayerSetupOptions, val options: PlayerSetupOptions)
+  internal data class Stored(
+    val defaults: PlayerSetupOptions,
+    val options: PlayerSetupOptions,
+    val artworkParentPaths: List<String>? = null,
+  )
 
   /** Best-effort: options it cannot store, such as an infinite buffer, leave none stored. */
-  fun save(context: Context, options: PlayerSetupOptions) {
+  fun save(
+    context: Context,
+    options: PlayerSetupOptions,
+    artworkParentPaths: List<String>? = options.artworkParentPaths,
+  ) {
     val encoded =
-      runCatching { encode(options) }
+      runCatching { encode(options, artworkParentPaths) }
         .onFailure { Timber.w(it, "Could not store the engine options") }
         .getOrNull()
     prefs(context).edit {
@@ -41,14 +49,20 @@ internal object EngineOptionsStore {
   fun load(context: Context): PlayerSetupOptions? =
     prefs(context).getString(KEY_OPTIONS, null)?.let(::decode)
 
-  internal fun encode(options: PlayerSetupOptions): String =
-    json.encodeToString(Stored.serializer(), Stored(defaults(), options.engineOptions()))
+  internal fun encode(
+    options: PlayerSetupOptions,
+    artworkParentPaths: List<String>? = options.artworkParentPaths,
+  ): String =
+    json.encodeToString(
+      Stored.serializer(),
+      Stored(defaults(), options.engineOptions(), artworkParentPaths),
+    )
 
   internal fun decode(stored: String): PlayerSetupOptions? =
     runCatching { json.decodeFromString(Stored.serializer(), stored) }
       .getOrNull()
       ?.takeIf { it.defaults == defaults() }
-      ?.options
+      ?.let { it.options.copy(artworkParentPaths = it.artworkParentPaths) }
 
   private fun defaults() = PlayerSetupOptions().engineOptions()
 
