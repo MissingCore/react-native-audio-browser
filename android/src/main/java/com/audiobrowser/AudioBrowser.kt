@@ -36,6 +36,7 @@ import com.audiobrowser.player.PlaybackRestore
 import com.audiobrowser.player.PlaybackStateStore
 import com.audiobrowser.player.Player
 import com.audiobrowser.player.RegistrationTimeouts
+import com.audiobrowser.util.ArtworkSecurityConfig
 import com.audiobrowser.util.BatteryOptimizationHelper
 import com.audiobrowser.util.BatteryStatusMonitor
 import com.audiobrowser.util.BatteryWarningStore
