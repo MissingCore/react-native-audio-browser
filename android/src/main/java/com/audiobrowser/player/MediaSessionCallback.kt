@@ -1,8 +1,12 @@
 package com.audiobrowser.player
 
+import android.content.Intent
 import android.os.Bundle
+import android.util.Log
+import android.view.KeyEvent
 import androidx.annotation.StringRes
 import androidx.core.content.ContextCompat
+import androidx.core.content.IntentCompat
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
@@ -226,6 +230,19 @@ class MediaSessionCallback(private val player: Player, searchAvailable: Boolean)
     } else {
       super.onSetRating(session, controller, mediaId, rating)
     }
+  }
+
+  override fun onMediaButtonEvent(
+    session: MediaSession,
+    controllerInfo: MediaSession.ControllerInfo,
+    intent: Intent,
+  ): Boolean {
+    val keyEvent = IntentCompat.getParcelableExtra(intent, Intent.EXTRA_KEY_EVENT, KeyEvent::class.java)
+    Log.d(
+      "onMediaButtonEvent",
+      "Media3 media button event: keyCode=${keyEvent?.keyCode} controller=${controllerInfo.packageName}",
+    )
+    return super.onMediaButtonEvent(session, controllerInfo, intent)
   }
 
   @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
