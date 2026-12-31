@@ -252,7 +252,7 @@ class MediaSessionCallback(private val player: Player, searchAvailable: Boolean)
         controller=controllerInfo.packageName,
         source="onMediaButtonEvent",
         code=keyEvent?.keyCode.toDouble(),
-        action=keyEvent?.action.toString(),
+        action=keyEvent?.action?.toString(),
         intent=intent.action,
       )
     )
