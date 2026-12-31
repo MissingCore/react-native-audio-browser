@@ -249,7 +249,7 @@ class MediaSessionCallback(private val player: Player, searchAvailable: Boolean)
     val keyEvent = IntentCompat.getParcelableExtra(intent, Intent.EXTRA_KEY_EVENT, KeyEvent::class.java)
     var keyEventActionStr = keyEvent?.action?.toString()
     if (keyEvent?.action == KeyEvent.ACTION_DOWN) keyEventActionStr = "DOWN"
-    elif (keyEvent?.action == KeyEvent.ACTION_UP) keyEventActionStr = "UP"
+    else if (keyEvent?.action == KeyEvent.ACTION_UP) keyEventActionStr = "UP"
     player.callbacks?.onMediaCallbackEvent(
       MediaCallbackEvent(
         controller=controllerInfo.packageName,
