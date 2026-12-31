@@ -66,6 +66,7 @@ import com.margelo.nitro.audiobrowser.Gate
 import com.margelo.nitro.audiobrowser.GateDecision
 import com.margelo.nitro.audiobrowser.GateEvent
 import com.margelo.nitro.audiobrowser.HybridAudioBrowserSpec
+import com.margelo.nitro.audiobrowser.MediaCallbackEvent
 import com.margelo.nitro.audiobrowser.MediaRequestConfig
 import com.margelo.nitro.audiobrowser.NativeBrowserConfiguration
 import com.margelo.nitro.audiobrowser.NativeGateReason
@@ -322,6 +323,7 @@ class AudioBrowser : HybridAudioBrowserSpec(), ServiceConnection {
   override var onOptionsChanged: (Options) -> Unit = {}
   override var onFavoriteChanged: (FavoriteChangedEvent) -> Unit = {}
   override var onNowPlayingChanged: (NowPlayingMetadata) -> Unit = {}
+  override var onMediaCallbackEvent: (MediaCallbackEvent) -> Unit = {}
   override var onOnlineChanged: (Boolean) -> Unit = {}
   override var onEqualizerChanged: (EqualizerSettings) -> Unit = {}
   override var onSleepTimerChanged: (SleepTimer?) -> Unit = {}
@@ -1633,6 +1635,10 @@ class AudioBrowser : HybridAudioBrowserSpec(), ServiceConnection {
 
       override fun onNowPlayingChanged(metadata: NowPlayingMetadata) {
         postPlayerChange { this@AudioBrowser.onNowPlayingChanged(metadata) }
+      }
+
+      override fun onMediaCallbackEvent(event: MediaCallbackEvent) {
+        postPlayerChange { this@AudioBrowser.onMediaCallbackEvent(playback) }
       }
 
       override fun onOnlineChanged(online: Boolean) {

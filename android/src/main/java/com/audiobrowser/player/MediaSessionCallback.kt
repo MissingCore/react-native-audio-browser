@@ -2,7 +2,6 @@ package com.audiobrowser.player
 
 import android.content.Intent
 import android.os.Bundle
-import android.util.Log
 import android.view.KeyEvent
 import androidx.annotation.StringRes
 import androidx.core.content.ContextCompat
@@ -44,6 +43,7 @@ import com.margelo.nitro.audiobrowser.FormattedNavigationError
 import com.margelo.nitro.audiobrowser.Gate
 import com.margelo.nitro.audiobrowser.GateEvent
 import com.margelo.nitro.audiobrowser.GateReason
+import com.margelo.nitro.audiobrowser.MediaCallbackEvent
 import com.margelo.nitro.audiobrowser.NativeGateReason
 import com.margelo.nitro.audiobrowser.NativeGateRequest
 import com.margelo.nitro.audiobrowser.NavigationError
@@ -175,9 +175,14 @@ class MediaSessionCallback(private val player: Player, searchAvailable: Boolean)
     command: SessionCommand,
     args: Bundle,
   ): ListenableFuture<SessionResult> {
-    Log.d(
-      "AudioBrowser",
-      "onCustomCommand: code=${command.commandCode} action=${command.customAction}",
+    player.callbacks?.onMediaCallbackEvent(
+      MediaCallbackEvent(
+        controller=controllerInfo.packageName,
+        source="onCustomCommand",
+        code=command.commandCode,
+        action=command.customAction,
+        intent=null,
+      )
     )
     // A success makes the controller flip its heart optimistically, so a no-op (no current track)
     // reports INVALID_STATE rather than success-then-revert.
@@ -242,9 +247,14 @@ class MediaSessionCallback(private val player: Player, searchAvailable: Boolean)
     intent: Intent,
   ): Boolean {
     val keyEvent = IntentCompat.getParcelableExtra(intent, Intent.EXTRA_KEY_EVENT, KeyEvent::class.java)
-    Log.d(
-      "AudioBrowser",
-      "onMediaButtonEvent: keyCode=${keyEvent?.keyCode} controller=${controllerInfo.packageName}",
+    player.callbacks?.onMediaCallbackEvent(
+      MediaCallbackEvent(
+        controller=controllerInfo.packageName,
+        source="onMediaButtonEvent",
+        code=keyEvent?.keyCode,
+        action=keyEvent?.action.toString(),
+        intent=intent.action,
+      )
     )
     return super.onMediaButtonEvent(session, controllerInfo, intent)
   }
