@@ -175,6 +175,10 @@ class MediaSessionCallback(private val player: Player, searchAvailable: Boolean)
     command: SessionCommand,
     args: Bundle,
   ): ListenableFuture<SessionResult> {
+    Log.d(
+      "AudioBrowser",
+      "onCustomCommand: code=${command.commandCode} action=${command.customAction}",
+    )
     // A success makes the controller flip its heart optimistically, so a no-op (no current track)
     // reports INVALID_STATE rather than success-then-revert.
     if (command.customAction == MediaSessionCommandManager.CUSTOM_ACTION_FAVORITE) {
@@ -239,8 +243,8 @@ class MediaSessionCallback(private val player: Player, searchAvailable: Boolean)
   ): Boolean {
     val keyEvent = IntentCompat.getParcelableExtra(intent, Intent.EXTRA_KEY_EVENT, KeyEvent::class.java)
     Log.d(
-      "onMediaButtonEvent",
-      "Media3 media button event: keyCode=${keyEvent?.keyCode} controller=${controllerInfo.packageName}",
+      "AudioBrowser",
+      "onMediaButtonEvent: keyCode=${keyEvent?.keyCode} controller=${controllerInfo.packageName}",
     )
     return super.onMediaButtonEvent(session, controllerInfo, intent)
   }
