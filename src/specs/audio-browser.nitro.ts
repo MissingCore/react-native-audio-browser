@@ -20,6 +20,7 @@ import type {
   GateDecision,
   GateEvent
 } from '../features/gate'
+import type { MediaCallbackEvent } from '../features/media-callback'
 import type {
   ChapterMetadata,
   NowPlayingMetadata,
@@ -212,6 +213,8 @@ export interface AudioBrowser extends HybridObject<{
   onOptionsChanged: (event: Options) => void
   onFavoriteChanged: (event: FavoriteChangedEvent) => void
   onNowPlayingChanged: (metadata: NowPlayingMetadata) => void
+
+  onMediaCallbackEvent: (event: MediaCallbackEvent) => void
 
   // MARK: remote handlers
   handleBeforeServiceKilled: ((permanent: boolean) => void) | undefined

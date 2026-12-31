@@ -4,6 +4,7 @@ import com.audiobrowser.model.PlayerUpdateOptions
 import com.margelo.nitro.audiobrowser.ChapterMetadata
 import com.margelo.nitro.audiobrowser.EqualizerSettings
 import com.margelo.nitro.audiobrowser.FavoriteChangedEvent
+import com.margelo.nitro.audiobrowser.MediaCallbackEvent
 import com.margelo.nitro.audiobrowser.NowPlayingMetadata
 import com.margelo.nitro.audiobrowser.Playback
 import com.margelo.nitro.audiobrowser.PlaybackActiveTrackChangedEvent
@@ -74,6 +75,8 @@ interface Callbacks {
   fun onFavoriteChanged(event: FavoriteChangedEvent)
 
   fun onNowPlayingChanged(metadata: NowPlayingMetadata)
+
+  fun onMediaCallbackEvent(event: MediaCallbackEvent)
 
   fun onOnlineChanged(online: Boolean)
 

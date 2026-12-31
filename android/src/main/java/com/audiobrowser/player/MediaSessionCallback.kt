@@ -1,8 +1,11 @@
 package com.audiobrowser.player
 
+import android.content.Intent
 import android.os.Bundle
+import android.view.KeyEvent
 import androidx.annotation.StringRes
 import androidx.core.content.ContextCompat
+import androidx.core.content.IntentCompat
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
@@ -40,6 +43,7 @@ import com.margelo.nitro.audiobrowser.FormattedNavigationError
 import com.margelo.nitro.audiobrowser.Gate
 import com.margelo.nitro.audiobrowser.GateEvent
 import com.margelo.nitro.audiobrowser.GateReason
+import com.margelo.nitro.audiobrowser.MediaCallbackEvent
 import com.margelo.nitro.audiobrowser.NativeGateReason
 import com.margelo.nitro.audiobrowser.NativeGateRequest
 import com.margelo.nitro.audiobrowser.NavigationError
@@ -171,6 +175,15 @@ class MediaSessionCallback(private val player: Player, searchAvailable: Boolean)
     command: SessionCommand,
     args: Bundle,
   ): ListenableFuture<SessionResult> {
+    player.callbacks?.onMediaCallbackEvent(
+      MediaCallbackEvent(
+        source="onCustomCommand",
+        controller=controller.packageName,
+        code=command.commandCode?.toDouble(),
+        action=command.customAction,
+        intent=null,
+      )
+    )
     // A success makes the controller flip its heart optimistically, so a no-op (no current track)
     // reports INVALID_STATE rather than success-then-revert.
     if (command.customAction == MediaSessionCommandManager.CUSTOM_ACTION_FAVORITE) {
@@ -226,6 +239,27 @@ class MediaSessionCallback(private val player: Player, searchAvailable: Boolean)
     } else {
       super.onSetRating(session, controller, mediaId, rating)
     }
+  }
+
+  override fun onMediaButtonEvent(
+    session: MediaSession,
+    controller: MediaSession.ControllerInfo,
+    intent: Intent,
+  ): Boolean {
+    val keyEvent = IntentCompat.getParcelableExtra(intent, Intent.EXTRA_KEY_EVENT, KeyEvent::class.java)
+    var keyEventActionStr = keyEvent?.action?.toString()
+    if (keyEvent?.action == KeyEvent.ACTION_DOWN) keyEventActionStr = "DOWN"
+    else if (keyEvent?.action == KeyEvent.ACTION_UP) keyEventActionStr = "UP"
+    player.callbacks?.onMediaCallbackEvent(
+      MediaCallbackEvent(
+        source="onMediaButtonEvent",
+        controller=controller.packageName,
+        code=keyEvent?.keyCode?.toDouble(),
+        action=keyEventActionStr,
+        intent=intent.action,
+      )
+    )
+    return super.onMediaButtonEvent(session, controller, intent)
   }
 
   @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
