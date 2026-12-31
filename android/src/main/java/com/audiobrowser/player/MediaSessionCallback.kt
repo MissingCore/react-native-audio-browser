@@ -177,8 +177,8 @@ class MediaSessionCallback(private val player: Player, searchAvailable: Boolean)
   ): ListenableFuture<SessionResult> {
     player.callbacks?.onMediaCallbackEvent(
       MediaCallbackEvent(
-        controller=controller.packageName,
         source="onCustomCommand",
+        controller=controller.packageName,
         code=command.commandCode?.toDouble(),
         action=command.customAction,
         intent=null,
@@ -243,7 +243,7 @@ class MediaSessionCallback(private val player: Player, searchAvailable: Boolean)
 
   override fun onMediaButtonEvent(
     session: MediaSession,
-    controllerInfo: MediaSession.ControllerInfo,
+    controller: MediaSession.ControllerInfo,
     intent: Intent,
   ): Boolean {
     val keyEvent = IntentCompat.getParcelableExtra(intent, Intent.EXTRA_KEY_EVENT, KeyEvent::class.java)
@@ -252,14 +252,14 @@ class MediaSessionCallback(private val player: Player, searchAvailable: Boolean)
     else if (keyEvent?.action == KeyEvent.ACTION_UP) keyEventActionStr = "UP"
     player.callbacks?.onMediaCallbackEvent(
       MediaCallbackEvent(
-        controller=controllerInfo.packageName,
         source="onMediaButtonEvent",
+        controller=controller.packageName,
         code=keyEvent?.keyCode?.toDouble(),
         action=keyEventActionStr,
         intent=intent.action,
       )
     )
-    return super.onMediaButtonEvent(session, controllerInfo, intent)
+    return super.onMediaButtonEvent(session, controller, intent)
   }
 
   @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
