@@ -9,11 +9,11 @@ export type MediaCallbackEvent = {
   /** Did this get emitted from `onCustomCommand` or `onMediaButtonEvent`. */
   source: string
   /** `SessionCommand.commandCode` or `KeyEvent.keyCode` */
-  code: number | null
+  code?: number
   /** `SessionCommand.customAction` or `KeyEvent.action` */
-  action: string | null
+  action?: string
 
-  intent: string | null
+  intent?: string
 }
 
 // MARK: - Event Callbacks

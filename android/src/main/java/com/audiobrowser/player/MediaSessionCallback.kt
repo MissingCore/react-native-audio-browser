@@ -177,9 +177,9 @@ class MediaSessionCallback(private val player: Player, searchAvailable: Boolean)
   ): ListenableFuture<SessionResult> {
     player.callbacks?.onMediaCallbackEvent(
       MediaCallbackEvent(
-        controller=controllerInfo.packageName,
+        controller=controller.packageName,
         source="onCustomCommand",
-        code=command.commandCode,
+        code=command.commandCode.toDouble(),
         action=command.customAction,
         intent=null,
       )
@@ -251,7 +251,7 @@ class MediaSessionCallback(private val player: Player, searchAvailable: Boolean)
       MediaCallbackEvent(
         controller=controllerInfo.packageName,
         source="onMediaButtonEvent",
-        code=keyEvent?.keyCode,
+        code=keyEvent?.keyCode.toDouble(),
         action=keyEvent?.action.toString(),
         intent=intent.action,
       )

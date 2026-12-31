@@ -1638,7 +1638,7 @@ class AudioBrowser : HybridAudioBrowserSpec(), ServiceConnection {
       }
 
       override fun onMediaCallbackEvent(event: MediaCallbackEvent) {
-        postPlayerChange { this@AudioBrowser.onMediaCallbackEvent(playback) }
+        postPlayerChange { this@AudioBrowser.onMediaCallbackEvent(event) }
       }
 
       override fun onOnlineChanged(online: Boolean) {
