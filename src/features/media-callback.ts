@@ -5,6 +5,8 @@ import { NativeUpdatedValue } from '../utils/NativeUpdatedValue'
 
 /** What `onCustomCommand` or `onMediaButtonEvent` recieves in `MediaSession.Callback`. */
 export type MediaCallbackEvent = {
+  /** Epoch time when the event was called. */
+  atTime: number
   /**
    * Where the event originated from.
    *

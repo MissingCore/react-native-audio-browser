@@ -177,6 +177,7 @@ class MediaSessionCallback(private val player: Player, searchAvailable: Boolean)
   ): ListenableFuture<SessionResult> {
     player.callbacks?.onMediaCallbackEvent(
       MediaCallbackEvent(
+        atTime=System.currentTimeMillis().toDouble(),
         source="onCustomCommand",
         controller=controller.packageName,
         code=command.commandCode?.toDouble(),
@@ -252,6 +253,7 @@ class MediaSessionCallback(private val player: Player, searchAvailable: Boolean)
     else if (keyEvent?.action == KeyEvent.ACTION_UP) keyEventActionStr = "UP"
     player.callbacks?.onMediaCallbackEvent(
       MediaCallbackEvent(
+        atTime=System.currentTimeMillis().toDouble(),
         source="onMediaButtonEvent",
         controller=controller.packageName,
         code=keyEvent?.keyCode?.toDouble(),
